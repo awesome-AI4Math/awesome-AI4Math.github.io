@@ -367,15 +367,14 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .button.small { --bh:25.6px; --bf:13.5px; border-radius:7px; padding:0 .55em; box-shadow:none }
 .button.small:hover { transform:none }
 .button.arxiv { background:#b31b1b; --tint:#b31b1b }
-/* Light text reads at 2-3:1 on the green and teal, so those take navy ink, as
-   the homepage's Hugging Face and DOI badges do. The PDF blue keeps white text
-   and sits a shade deeper than the homepage's #428bca, so the white reaches
-   4.6:1; the purples take pure white too. */
-.button.code,.button.web,.button.code:hover,.button.web:hover { color:#16163a }
-.button.pdf,.button.pdf:hover,.button.alphaxiv,.button.alphaxiv:hover { color:#fff }
+/* Every coloured button takes white text, as on the homepage; only the yellow
+   DOI badge takes black. The blue, green and teal sit a shade deeper than the
+   homepage's #428bca, #5cb85c and #00a9b8, so that white reaches 4.6:1. */
+.button.pdf,.button.code,.button.web,.button.alphaxiv,
+.button.pdf:hover,.button.code:hover,.button.web:hover,.button.alphaxiv:hover { color:#fff }
 .button.pdf { background:#3778ba; --tint:#3778ba }
-.button.code { background:#5cb85c; --tint:#5cb85c }
-.button.web { background:#00a9b8; --tint:#00a9b8 }
+.button.code { background:#398439; --tint:#398439 }
+.button.web { background:#1a7f8a; --tint:#1a7f8a }
 .button.alphaxiv { background:#7a5af5; --tint:#7a5af5 }
 /* The DOI badge: Academicons' DOI mark, as on the homepage, in black on DOI yellow. */
 .button.doi { width:var(--bh,34px); padding:0; background:#fcb520; color:#000; --tint:#fcb520 }
@@ -396,9 +395,9 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .pill .icon { width:15px; height:15px }
 .copy-pill {
   display:inline-flex; align-items:center; gap:.4em; height:26px; padding:0 .85em; border-radius:999px;
-  background:#25c0ee; color:#10233a; font:600 12.5px/1 var(--sans); transition:background-color .4s,color .4s;
+  background:#0a7bb8; color:#fff; font:600 12.5px/1 var(--sans); transition:background-color .4s;
 }
-.copy-pill:hover,.copy-pill.done { background:#0273af; color:#fff }
+.copy-pill:hover,.copy-pill.done { background:#065e8f }
 .copy-pill .icon { width:14px; height:14px }
 
 /* -- Segmented tabs -------------------------------------------------------- */
