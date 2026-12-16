@@ -231,7 +231,9 @@ function methodTree(panel, papers, sections) {
     if (!next.hasAttribute('data-ref')) next.click()
   })
   populate(0)
-  return () => drawTree(chart)
+  const draw = () => drawTree(chart)
+  draw.select = route => { path.splice(0, 3, ...route); populate(0) }
+  return draw
 }
 
 function drawSankey(chart) {
@@ -346,7 +348,7 @@ export function initTaxonomy({papers, contents}) {
   root.setAttribute('aria-labelledby','taxonomy-title')
   root.innerHTML = `
     <div class="section-bar">
-      <div><span class="eyebrow"><b>3</b> Taxonomy</span><h2 id="taxonomy-title">How the survey is organized</h2></div>
+      <div><span class="eyebrow"><b>4</b> Taxonomy</span><h2 id="taxonomy-title">How the survey is organized</h2></div>
       <div class="tabs" role="group" aria-label="Taxonomy view">
         <button aria-pressed="true">Method tree</button>
         <button aria-pressed="false">Screening flow</button>
@@ -376,5 +378,13 @@ export function initTaxonomy({papers, contents}) {
   }
   modes.forEach((button,i) => button.onclick = () => show(i))
   show(0)
-  return { show }
+  // Show the method tree with one family selected, as the site search does.
+  const reveal = route => { show(0); redraw[0].select(route) }
+  return { show, reveal }
+}
+
+// Every method family, flattened for the site search.
+export function taxonomyIndex() {
+  return settings.flatMap(([setting, fields], i) => fields.flatMap(([subfield, families], j) =>
+    families.map(([family, section, note, examples], k) => ({ setting, subfield, family, section, note, examples, route:[i, j, k] }))))
 }

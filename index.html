@@ -185,7 +185,7 @@
           <a href="#taxonomy" data-view="1"><b>238</b><span>records reviewed</span></a>
           <a href="#papers"><b>305</b><span>works cited</span></a>
           <a href="#timeline"><b>44</b><span>milestones</span></a>
-          <a href="#benchmarks"><b>62</b><span>audited results</span></a>
+          <a href="#benchmarks"><b>62</b><span>benchmark points</span></a>
           <a href="#settings"><b>4</b><span>research settings</span></a>
           <a href="#contents"><b>14</b><span>figures</span></a>
         </div>
@@ -206,7 +206,7 @@
           <span class="repo-top"><i data-icon="github"></i><span>Starscream-11813 /</span></span>
           <strong>awesome-AI4Math</strong>
           <span class="repo-about">Every system, dataset and benchmark in the survey, on its four-axis taxonomy.</span>
-          <span class="repo-meta"><span><i class="dot"></i>Awesome list</span><span id="repo-stars"><i data-icon="star"></i><b>3</b></span><span id="repo-forks"><i data-icon="fork"></i><b>3</b></span></span>
+          <span class="repo-meta"><span><svg class="awesome-mark" viewBox="29 -47 586 304" aria-hidden="true"><path d="M614.2 91l-150-137.6-21.1 23L568.1 91H75.4l125-114.7-21.1-23L29.3 91h-.1v90.7c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4v-59.6h48v59.6c0 41 39.5 74.4 88 74.4h92.5c48.5 0 88-33.4 88-74.4V91z"/></svg>Awesome list</span><span id="repo-stars"><i data-icon="star"></i><b>3</b></span><span id="repo-forks"><i data-icon="fork"></i><b>3</b></span></span>
         </span>
         <small>Supplements S1 and S2</small>
       </a>
@@ -269,9 +269,20 @@
           </article>
         </div>
 
+        <div class="ladder" id="ladder">
+          <div class="section-bar">
+            <div><span class="eyebrow"><b>2</b> The supervision ladder</span><h2 id="ladder-title">What does each checker certify?</h2></div>
+            <p class="description">Climb from an answer match to a kernel-checked proof: the certified part of the derivation grows, and what remains open moves to an interface. <button class="link ladder-figure" type="button">Figure 4</button> · <a class="link ladder-pdf" href="assets/ai4math.pdf" target="_blank" rel="noopener">in the survey</a></p>
+          </div>
+          <div class="glass ladder-panel" aria-labelledby="ladder-title">
+            <div class="rungs" role="tablist" aria-label="Checkers from weakest to strongest" aria-orientation="vertical"></div>
+            <div class="rung-view" id="rung-view" role="tabpanel"></div>
+          </div>
+        </div>
+
         <div class="settings" id="settings">
           <div class="section-bar">
-            <div><span class="eyebrow"><b>2</b> Four settings</span><h2>What does the checker miss?</h2></div>
+            <div><span class="eyebrow"><b>3</b> Four settings</span><h2>What does the checker miss?</h2></div>
             <div class="tabs" id="topics" role="group" aria-label="Research setting"></div>
           </div>
           <div id="topic" class="glass" aria-live="polite"></div>
@@ -283,7 +294,7 @@
 
       <section class="block" id="benchmarks" aria-labelledby="benchmark-title">
         <div class="section-bar">
-          <div><span class="eyebrow"><b>5</b> Benchmarks</span><h2 id="benchmark-title">How much does the protocol matter?</h2></div>
+          <div><span class="eyebrow"><b>6</b> Benchmarks</span><h2 id="benchmark-title">How much does the protocol matter?</h2></div>
           <p class="description">On AIME 2024, o1 scored 74.4% with one answer and 93% when a scorer chose among 1,000 samples.</p>
         </div>
         <div class="glass panel">
@@ -305,7 +316,7 @@
 
       <section class="block" id="papers" aria-labelledby="papers-title">
         <div class="section-bar">
-          <div><span class="eyebrow"><b>6</b> Paper library</span><h2 id="papers-title">Explore the references</h2></div>
+          <div><span class="eyebrow"><b>7</b> Paper library</span><h2 id="papers-title">Explore the references</h2></div>
           <p class="description">All 305 works the survey cites, including background reading beyond the 238 records it reviews. <a class="link" href="map/">See them on the map</a>.</p>
         </div>
         <div class="glass panel" id="library">
@@ -317,6 +328,14 @@
               <option value="cited">Citation order</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option>
             </select>
           </div>
+          <div class="reading-bar" id="reading" aria-label="Reading list">
+            <span class="reading-count"><i data-icon="bookmark"></i><b>0</b> saved</span>
+            <span class="reading-hint">Save papers with the bookmark beside each one, then export them as a single .bib file.</span>
+            <button class="text-link" id="reading-view" data-needs hidden>View</button>
+            <button class="text-link" id="reading-bib" data-needs hidden><i data-icon="download"></i>.bib</button>
+            <button class="text-link" id="reading-copy" data-needs hidden><i data-icon="copy"></i>Copy BibTeX</button>
+            <button class="text-link" id="reading-clear" data-needs hidden><i data-icon="reset"></i>Clear</button>
+          </div>
           <div class="list-top"><span id="result-count" aria-live="polite"></span><button id="reset-filters" class="text-link" hidden><i data-icon="reset"></i>Reset filters</button></div>
           <div id="paper-list"></div>
           <div id="pagination" aria-label="Reference pages" role="group"></div>
@@ -325,7 +344,7 @@
 
       <div class="pair">
         <section class="block" id="news" aria-labelledby="news-title">
-          <span class="eyebrow"><b>7</b> News and updates</span>
+          <span class="eyebrow"><b>8</b> News and updates</span>
           <h2 id="news-title">Survey history</h2>
           <ol class="history">
             <li><time datetime="2026-12-16">Dec 16, 2026</time><span>The <a class="link" href="assets/ai4math.pdf" target="_blank" rel="noopener">revised preprint preview</a> adds a screening codebook and an audit of the reported results. <a class="link" href="https://github.com/Starscream-11813/awesome-AI4Math/tree/main/supplementary">View the supplements</a>.</span></li>
@@ -334,7 +353,7 @@
           </ol>
         </section>
         <section class="block" id="cite" aria-labelledby="cite-title">
-          <span class="eyebrow"><b>8</b> <span class="bibtex-logo">B<span class="ib">ib</span>T<sub>e</sub>X</span></span>
+          <span class="eyebrow"><b>9</b> <span class="bibtex-logo">B<span class="ib">ib</span>T<sub>e</sub>X</span></span>
           <h2 id="cite-title">Cite the survey</h2>
           <div class="citation" id="bibtex">
             <div class="cite-bar">
@@ -404,8 +423,9 @@
           </svg>
         </button>
         <figcaption>
-          <span class="tex">𝜁(𝑠) = ∑<sub>𝑛≥1</sub> 𝑛<sup>−𝑠</sup> = ∏<sub>𝑝</sub> (1 − 𝑝<sup>−𝑠</sup>)<sup>−1</sup></span>
+          <span class="tex">𝜁(𝑠) = ∑<sub>𝑛≥1</sub> 𝑛<sup>−𝑠</sup> = ∏<sub>𝑝</sub> (1 − 𝑝<sup>−𝑠</sup>)<sup>−1</sup>,&ensp;ℜ(𝑠) &gt; 1</span>
           <span class="boss">The final boss: does every nontrivial zero lie on the line <span class="tex">ℜ(𝑠) = ½</span>?</span>
+          <span class="note">The series and the product converge for <span class="tex">ℜ(𝑠) &gt; 1</span>; the curve follows the analytic continuation of <span class="tex">𝜁</span> along <span class="tex">ℜ(𝑠) = ½</span>.</span>
         </figcaption>
       </figure>
       <aside class="visitors" aria-label="Visitor map" data-token="Yu6W9lMtIfMjENXnRZZmsLcAcYOQi7fjTSIpjfBtPPM">

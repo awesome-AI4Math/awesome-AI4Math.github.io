@@ -116,7 +116,8 @@ h1 em.gloss::after {
 .repo-about { font:400 13.5px/1.4 var(--serif); color:var(--quiet) }
 .repo-meta { display:flex; flex-wrap:wrap; gap:12px; margin-top:9px; font:600 12px/1 var(--sans); color:var(--quiet) }
 .repo-meta > span { display:inline-flex; align-items:center; gap:4px }
-.repo-meta .dot { width:8px; height:8px; border-radius:50%; background:var(--prism) }
+/* The sunglasses of the Awesome lists' logo (sindresorhus/awesome, CC0). */
+.repo-meta .awesome-mark { width:21px; height:11px; fill:#fc60a8 }
 .repo-meta .icon { width:13px; height:13px }
 
 /* -- Sections -------------------------------------------------------------- */
@@ -176,6 +177,64 @@ h1 em.gloss::after {
 .example[data-stage="1"] .formula .tex { background:color-mix(in srgb,var(--generation) 13%,transparent); border-radius:6px }
 .example[data-stage="2"] .formula strong { background:color-mix(in srgb,var(--verification) 26%,transparent); border-radius:4px }
 
+/* The supervision ladder (Figure 4): rungs from (a) at the foot to (f) at the
+   top, and the derivation each checker sees, in the stage colours. */
+.ladder { margin-top:34px }
+.ladder .description .link { font:inherit; cursor:pointer }
+.ladder-panel { display:grid; grid-template-columns:212px minmax(0,1fr); gap:18px 22px; padding:16px 18px }
+.rungs { position:relative; display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:6px; padding-left:18px }
+.rungs::before { content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2.5px; border-radius:2px; background:linear-gradient(to top,var(--comprehension),var(--generation) 55%,var(--verification)) }
+.rungs button {
+  position:relative; display:flex; align-items:center; gap:9px; height:35px; padding:0 12px; border-radius:11px;
+  text-align:left; font:600 13.5px/1.2 var(--sans); color:var(--body); background:var(--wash); border:1px solid transparent;
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.rungs button::before { content:""; position:absolute; left:-16px; top:50%; width:13px; height:2px; background:var(--rule) }
+.rungs button.below { color:var(--ink) }
+.rungs button.below::before { background:var(--generation) }
+.rungs button:hover { color:var(--ink); background:var(--wash-2) }
+.rungs button[aria-selected=true] { color:var(--ink); background:var(--glass-solid); border-color:color-mix(in srgb,var(--accent) 45%,transparent); box-shadow:0 4px 14px -6px #463ca059,inset 0 1px 0 var(--glass-rim) }
+.rungs button[aria-selected=true]::before { background:var(--verification) }
+.rung-key { font:400 15px/1 var(--display); color:var(--quiet) }
+.rung-view { min-width:0; animation:fade .25s ease }
+.strip { display:flex; align-items:stretch }
+.cell {
+  flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-height:74px; padding:9px 11px;
+  border-radius:12px; border:1.5px solid color-mix(in srgb,var(--stage) 60%,transparent); transition:background .3s,border-color .3s;
+}
+.cell.sure { background:color-mix(in srgb,var(--stage) 24%,var(--glass-solid)); border-color:var(--stage) }
+.cell.agree { background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--stage) 26%,transparent) 0 6px,transparent 6px 12px) }
+.cell.score { background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--stage) 22%,transparent) 0 3px,transparent 3px 8px) }
+.cell.open { border-style:dashed; color:var(--quiet) }
+.cell-text { font:400 15.5px/1.25 var(--math); color:var(--ink); overflow-wrap:anywhere }
+.cell.open .cell-text { color:var(--quiet) }
+.cell .mark { align-self:flex-end; font:700 15px/1 var(--sans); color:var(--ink) }
+.cell.open .mark { color:var(--quiet) }
+.join { flex:none; align-self:center; width:12px; height:2px; background:var(--rule) }
+.rung-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 22px; margin-top:12px }
+.rung-copy .eyebrow { margin-bottom:2px }
+.rung-copy p { font-size:15px; line-height:1.5; text-wrap:pretty }
+.rung-copy sub { font-size:.7em }
+.rung-foot { display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; margin-top:12px; padding-top:9px; border-top:1px solid var(--rule) }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px }
+.legend span { display:inline-flex; align-items:center; gap:6px; font:600 12px/1 var(--sans); color:var(--quiet) }
+.swatch { width:16px; height:11px; border-radius:3px; border:1.5px solid var(--generation) }
+.swatch.sure { background:color-mix(in srgb,var(--generation) 30%,transparent) }
+.swatch.agree { background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--generation) 40%,transparent) 0 3px,transparent 3px 6px) }
+.swatch.score { background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--generation) 40%,transparent) 0 2px,transparent 2px 5px) }
+.swatch.open { border-style:dashed }
+.rung-setting { font:400 14px/1 var(--serif); font-variant:small-caps; letter-spacing:.04em; color:var(--quiet) }
+.rung-foot .circle { width:32px; height:32px; background:var(--wash) }
+@media (max-width:760px) {
+  .ladder-panel { grid-template-columns:minmax(0,1fr) }
+  .rungs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-left:0 }
+  .rungs::before,.rungs button::before { display:none }
+  .strip { flex-wrap:wrap; gap:6px }
+  .strip .join { display:none }
+  .cell { flex:1 1 calc(50% - 6px) }
+  .rung-copy { grid-template-columns:minmax(0,1fr) }
+}
+
 /* Four settings */
 .settings { margin-top:34px }
 #topic { padding:16px 20px }
@@ -224,6 +283,20 @@ h1 em.gloss::after {
 .topic-dots { display:inline-flex; gap:3px; margin-right:6px; vertical-align:1px }
 .topic-dots i { width:8px; height:8px; border-radius:50%; background:var(--t) }
 .paper-links { display:flex; align-items:center; gap:5px }
+/* The reading list: save buttons and the bar above the library. */
+.save { display:inline-grid; place-items:center; width:26px; height:26px; flex:none; border-radius:8px; color:var(--faint); transition:color .2s,background .2s,transform .2s }
+.save:hover { color:var(--accent); background:var(--wash-2) }
+.save:active { transform:scale(.9) }
+.save .icon { width:16px; height:16px }
+.save[aria-pressed=true],.save-pill[aria-pressed=true] { color:var(--accent) }
+:is(.save,.save-pill)[aria-pressed=true] .icon path { fill:currentColor }
+.save-pill { height:34px }
+.reading-bar { display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; margin-top:10px; padding:6px 12px; border-radius:12px; background:var(--wash); font:600 12.5px/1.4 var(--sans); color:var(--quiet) }
+.reading-count { display:inline-flex; align-items:center; gap:6px; color:var(--body) }
+.reading-count .icon { width:15px; height:15px; color:var(--accent) }
+.reading-count b { font:400 16px/1 var(--display); color:var(--ink) }
+.reading-bar:not(.empty-list) .reading-hint { display:none }
+.reading-bar .text-link { font-size:12.5px }
 #pagination { display:flex; align-items:center; justify-content:center; gap:4px; margin-top:12px; font:600 13.5px/1 var(--sans) }
 #pagination:empty { display:none }
 #pagination .circle { width:32px; height:32px }
@@ -244,7 +317,7 @@ h1 em.gloss::after {
    critical line lights up as the curve passes through 0, at its share of the
    curve's length (--at). The figure is a button that replays it. ---------- */
 .finale { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:18px 28px; padding-top:14px }
-.colophon { max-width:270px; font-size:13.5px; line-height:1.5; color:var(--faint) }
+.colophon { max-width:270px; font-size:13.5px; line-height:1.5; color:var(--quiet) }
 .zeta { margin:0; text-align:center }
 .zeta-play { display:block; margin:0 auto; border-radius:16px; cursor:pointer }
 .zeta-play:focus-visible { outline-offset:4px }
@@ -266,6 +339,8 @@ h1 em.gloss::after {
 .zeta .tex sub,.zeta .tex sup { font-size:.66em; line-height:0 }
 .zeta .boss { max-width:430px; margin:0 auto; font-size:13.5px; font-style:italic; line-height:1.45; color:var(--quiet) }
 .zeta .boss .tex { font-size:1.1em; font-style:normal; color:var(--body); white-space:nowrap }
+.zeta .note { max-width:430px; margin:2px auto 0; font-size:12.5px; line-height:1.45; color:var(--quiet) }
+.zeta .note .tex { font-size:1.08em; color:var(--body); white-space:nowrap }
 @media (prefers-reduced-motion:no-preference) {
   .zeta:not(.play) .z { stroke-dasharray:1000; stroke-dashoffset:1000 }
   .zeta:not(.play) .zero { opacity:.3; transform:scale(.6) }
@@ -315,6 +390,8 @@ h1 em.gloss::after {
 .search-modal .search-field { position:sticky; top:0; z-index:1; height:42px }
 #hits { margin-top:8px }
 #hits .text-link { margin:12px 8px 0 }
+.hit-keys { margin:12px 8px 0; font:600 12px/1.4 var(--sans); color:var(--quiet) }
+.hit-keys kbd { display:inline-grid; place-items:center; min-width:20px; height:19px; padding:0 5px; margin:0 1px; border-radius:5px; border:1px solid var(--glass-line); background:var(--wash); font:600 11px/1 var(--sans); color:var(--body) }
 .hit-group { margin:12px 8px 4px; font:400 14px/1 var(--serif); font-variant:small-caps; letter-spacing:.05em; color:var(--quiet) }
 
 /* -- Responsive ------------------------------------------------------------ */
@@ -350,6 +427,14 @@ h1 em.gloss::after {
   .paper { grid-template-columns:30px minmax(0,1fr); }
   .paper-links { grid-column:2; margin-top:4px }
   .history li { grid-template-columns:minmax(0,1fr); gap:2px }
+}
+@media (max-width:700px) {
+  #topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; border-radius:16px; overflow:visible }
+  #topics button { border-radius:12px; padding:0 8px }
+}
+@media (max-width:380px) {
+  #panels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; border-radius:16px; overflow:visible }
+  #panels button { padding:0 4px; font-size:12.5px; border-radius:12px }
 }
 @media (max-width:460px) {
   .emails > span { white-space:normal }

@@ -48,3 +48,34 @@ export async function copyText(text, element, message = 'BibTeX copied') {
     return false
   }
 }
+
+// The reader's reading list: saved papers, kept in this browser and shared by
+// the survey page and the map. A change anywhere fires 'reading-change'.
+const LIST = 'ai4math-reading'
+export const reading = {
+  ids() { try { return JSON.parse(localStorage.getItem(LIST) || '[]') } catch { return [] } },
+  has(id) { return this.ids().includes(id) },
+  toggle(id) {
+    const ids = this.ids(), i = ids.indexOf(id)
+    if (i < 0) ids.push(id)
+    else ids.splice(i, 1)
+    this.save(ids)
+    return i < 0
+  },
+  save(ids) {
+    try { localStorage.setItem(LIST, JSON.stringify(ids)) } catch {}
+    dispatchEvent(new CustomEvent('reading-change'))
+  }
+}
+addEventListener('storage', event => { if (event.key === LIST) dispatchEvent(new CustomEvent('reading-change')) })
+// Mark every save button for a paper as pressed or not.
+export function syncSaves(root = document) {
+  const ids = new Set(reading.ids())
+  for (const button of root.querySelectorAll('[data-save]')) {
+    const on = ids.has(button.dataset.save)
+    button.setAttribute('aria-pressed', on)
+    button.title = on ? 'Remove from your reading list' : 'Save to your reading list'
+    const label = button.querySelector('.save-label')
+    if (label) label.textContent = on ? 'Saved' : 'Save'
+  }
+}

@@ -32,6 +32,9 @@ const paths = {
   star: '<path d="m12 3.4 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9Z"/>',
   fork: '<circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="19.2" r="2.2"/><path d="M6 7.2v1.3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.2M12 11.5V17"/>',
   bookmark: '<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3 4.5-5.5 4 5"/>',
+  chart: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H3"/>',
+  bolt: '<path d="M13 2 5 13.5h6L10 22l9-12h-6.5Z"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18"/>'
 }
 

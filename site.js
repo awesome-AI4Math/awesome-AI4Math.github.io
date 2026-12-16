@@ -2,9 +2,10 @@ import { icon } from './icons.js'
 import './surface.js'
 import './theme.js'
 import { initTimeline } from './chronology.js'
-import { initTaxonomy } from './taxonomy.js'
+import { initTaxonomy, taxonomyIndex } from './taxonomy.js'
 import { initOutline } from './outline.js'
-import { highlightBib, copyText, notify } from './shared.js'
+import { initLadder } from './ladder.js'
+import { highlightBib, copyText, notify, reading, syncSaves } from './shared.js'
 
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
@@ -157,9 +158,12 @@ if (zeta) {
 // page up. It replaces the link only once it has drawn something, so a
 // blocked widget leaves the link in place. Paste the widget's d= token into
 // data-token on .visitors in index.html. w=a sizes the map to .map-frame.
+// Local previews never load it, so development does not count as traffic;
+// add ?visitors to the address to try it locally.
 const visitors = $('.visitors')
 const token = visitors?.dataset.token?.trim()
-if (token && location.protocol.startsWith('http')) {
+const local = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname) && !new URLSearchParams(location.search).has('visitors')
+if (token && location.protocol.startsWith('http') && !local) {
   const load = () => {
     const frame = document.createElement('div')
     frame.className = 'map-frame'
@@ -258,14 +262,22 @@ async function loadData(name) {
 }
 
 async function start() {
-  const [papers, timeline, topics, contents, results] = await Promise.all(
-    ['papers','timeline','topics','contents','results'].map(loadData)
+  const [papers, timeline, topics, contents, results, map] = await Promise.all(
+    ['papers','timeline','topics','contents','results','map'].map(loadData)
   )
   const byId = new Map(papers.map(p => [p.id, p]))
   const byRef = new Map(timeline.map(m => [m.reference, m]))
   const normalize = s => String(s).toLowerCase().normalize('NFKD').replace(/\p{Mark}/gu, '').replace(/[^a-z0-9]+/g, '')
-  const index = papers.map(p => ({ paper:p, text:normalize([p.title, p.id, p.authors, p.venue, p.year, byRef.get(p.id)?.name].join(' ')) }))
+  const families = taxonomyIndex()
+  // Every short name a paper goes by on the site: its map label, its names in
+  // the taxonomy and its milestone.
+  const aliases = new Map(papers.map(p => [p.id, new Set([map.nodes[p.id]?.label, byRef.get(p.id)?.name].filter(Boolean))]))
+  for (const f of families) for (const [id, name] of Object.entries(f.examples)) aliases.get(id)?.add(name)
+  const refNumber = q => Number(q.trim().match(/^(?:\[\s*|#|ref\.?\s*)?(\d{1,3})\s*\]?$/i)?.[1]) || 0
+  const index = papers.map(p => ({ paper:p, text:normalize([p.title, p.id, p.authors, p.venue, p.year, ...aliases.get(p.id)].join(' ')) }))
   const matches = query => {
+    const n = refNumber(query)
+    if (n && /[\[#]|ref/i.test(query)) return papers.filter(p => p.number === n)
     const words = query.trim().split(/\s+/).map(normalize).filter(Boolean)
     return index.filter(item => words.every(word => item.text.includes(word))).map(item => item.paper)
   }
@@ -280,7 +292,8 @@ async function start() {
         <p class="meta">${escape(p.authors)}</p>
         <p class="meta">${escape(p.venue)} · ${p.year}</p>
         <div class="buttons">${sourceButtons(p, false)}
-          <a class="button web" href="map/?paper=${encodeURIComponent(p.id)}">${icon('map')}On the map</a></div>
+          <a class="button web" href="map/?paper=${encodeURIComponent(p.id)}">${icon('map')}On the map</a>
+          <button class="pill save-pill" data-save="${p.id}" aria-pressed="false">${icon('bookmark')}<span class="save-label">Save</span></button></div>
       </div>
       <div class="citation">
         <div class="cite-bar"><span class="eyebrow"><span class="bibtex-logo">B<span class="ib">ib</span>T<sub>e</sub>X</span></span><span class="grow"></span>
@@ -288,6 +301,7 @@ async function start() {
           <button class="copy-pill copy">${icon('copy')}Copy</button>
         </div><pre class="bib"><code>${highlightBib(p.bibtex)}</code></pre>
       </div>`)
+    syncSaves(modal)
   }
   document.addEventListener('click', event => {
     const ref = event.target.closest('[data-ref]')
@@ -295,7 +309,8 @@ async function start() {
     showPaper(byId.get(ref.dataset.ref), ref.hasAttribute('data-milestone') && byRef.get(ref.dataset.ref))
   })
 
-  initOutline({ contents })
+  const outline = initOutline({ contents })
+  initLadder({ figure:n => outline.open(n), page:contents.flatMap(c => c.figures || []).find(f => f.number === 4)?.page })
   const taxonomy = initTaxonomy({ papers, topics, contents })
   initTimeline({ timeline, papers, openModal, icon, escape })
   for (const stat of $$('.stats a[data-view]')) stat.addEventListener('click', () => taxonomy.show(Number(stat.dataset.view)))
@@ -365,15 +380,23 @@ async function start() {
   select.onchange = drawResults
   $$('#panels button').forEach(b => b.onclick = () => selectPanel(b.dataset.panel))
   selectPanel('c')
+  function showSeries(key, series) {
+    selectPanel(key)
+    select.value = series
+    drawResults()
+  }
 
   // Paper library
   const query = $('#query'), filter = $('#filter'), order = $('#order')
   Object.entries(labels).forEach(([key, label]) => filter.add(new Option(label, key)))
+  const savedOption = new Option('Reading list', 'saved')
+  filter.add(savedOption)
   const size = 10
   let page = 1
   function renderPapers(to = 1) {
     page = to
-    const found = matches(query.value).filter(p => !filter.value || p.topics.includes(filter.value))
+    const saved = new Set(reading.ids())
+    const found = matches(query.value).filter(p => !filter.value || (filter.value === 'saved' ? saved.has(p.id) : p.topics.includes(filter.value)))
     if (order.value === 'new') found.sort((a, b) => b.year - a.year)
     if (order.value === 'old') found.sort((a, b) => a.year - b.year)
     if (order.value === 'title') found.sort((a, b) => a.title.localeCompare(b.title))
@@ -388,10 +411,13 @@ async function start() {
         <div><button data-ref="${p.id}" class="paper-title">${escape(p.title)}</button>
           <div class="byline"><span class="topic-dots" title="${p.topics.map(t => labels[t]).join(', ')}">${p.topics.map(t => `<i style="--t:var(${topicColor[t]})"></i>`).join('')}</span>${escape(shortAuthors(p.authors))} · <span class="venue">${escape(p.venue)}</span> · ${p.year}</div>
         </div>
-        <div class="paper-links">${sourceButtons(p)}
+        <div class="paper-links"><button class="save" data-save="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="Save reference ${p.number}">${icon('bookmark')}</button>${sourceButtons(p)}
           <button data-ref="${p.id}" class="button bibtex small" aria-label="BibTeX for reference ${p.number}"><span class="bibtex-logo">B<span class="ib">ib</span>T<sub>e</sub>X</span></button>
         </div>
-      </div>`).join('') || '<p class="empty">No references found. Try another author, system name or research topic.</p>'
+      </div>`).join('') || (filter.value === 'saved' && !saved.size
+        ? '<p class="empty">Your reading list is empty. Save papers with the bookmark beside each one.</p>'
+        : '<p class="empty">No references found. Try another author, system name or research topic.</p>')
+    syncSaves($('#paper-list'))
     const pages = [...new Set([1, page - 1, page, page + 1, last])].filter(i => i > 0 && i <= last)
     const buttons = pages.map((n, i) => `${i && pages[i - 1] < n - 1 ? '<span>…</span>' : ''}<button class="circle" data-page="${n}" aria-label="Page ${n}" ${page === n ? 'aria-current="page"' : ''}>${n}</button>`)
     $('#pagination').innerHTML = last <= 1 ? '' : `
@@ -416,14 +442,128 @@ async function start() {
   }
   renderPapers()
 
-  // Site search: sections, milestones, chapters and references
-  const sectionIndex = links.map(link => ({ title:link.textContent.trim(), url:link.hash }))
-    .concat([{ title:'Interactive paper map', url:'map/' }, { title:'Four research settings', url:'#settings' }, { title:'News and updates', url:'#news' }, { title:'Full abstract', url:'#full-abstract' }])
-  const chapterIndex = contents.flatMap(s => [s, ...s.children.flatMap(c => [c, ...(c.children || [])])])
+  // The reading list: a count, an export as one .bib file, and a view of it.
+  const savedPapers = () => reading.ids().map(id => byId.get(id)).filter(Boolean)
+  const savedBib = () => savedPapers().map(p => p.bibtex).join('\n\n') + '\n'
+  function readingBar() {
+    const n = savedPapers().length
+    savedOption.text = n ? `Reading list (${n})` : 'Reading list'
+    $('#reading b').textContent = n
+    $('#reading').classList.toggle('empty-list', !n)
+    for (const el of $$('#reading [data-needs]')) el.hidden = !n
+  }
+  addEventListener('reading-change', () => {
+    readingBar()
+    syncSaves()
+    if (filter.value === 'saved') renderPapers(page)
+  })
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-save]')
+    if (!button) return
+    event.stopPropagation()
+    notify(reading.toggle(button.dataset.save) ? 'Saved to your reading list' : 'Removed from your reading list')
+  }, true)
+  $('#reading-view').onclick = () => { filter.value = 'saved'; renderPapers(); $('#library').scrollIntoView({ block:'start' }) }
+  $('#reading-copy').onclick = async () => { if (await copyText(savedBib())) notify(`BibTeX for ${savedPapers().length} papers copied`) }
+  $('#reading-bib').onclick = () => {
+    const url = URL.createObjectURL(new Blob([savedBib()], { type:'text/plain' }))
+    Object.assign(document.createElement('a'), { href:url, download:'ai4math-reading-list.bib' }).click()
+    setTimeout(() => URL.revokeObjectURL(url), 2000)
+  }
+  $('#reading-clear').onclick = () => { reading.save([]); notify('Reading list cleared') }
+  readingBar()
+
+  // -- Site search and command palette (/ or Ctrl+K). One ranked index covers
+  // sections, actions, reference numbers, papers and their short names,
+  // milestones, settings, method families, figures, benchmarks and chapters.
+  const go = hash => { modal.close(); const el = document.querySelector(hash); if (el) { history.pushState(null, '', hash); el.scrollIntoView({ behavior:'smooth' }) } }
+  const openTab = url => { modal.close(); window.open(url, '_blank', 'noopener') }
+  const entries = []
+  const add = (group, glyph, title, meta, text, run, extra = {}) =>
+    entries.push({ group, glyph, title, meta, key:normalize(title), text:normalize(title + ' ' + text), run, ...extra })
+  const dark = () => document.documentElement.dataset.theme === 'dark'
+  const sections = [
+    ['Overview', '#overview', 'top title authors home'], ['Timeline', '#timeline', 'milestones history chronology figure 6 six decades'],
+    ['Abstract', '#abstract', 'summary trust correct answer'], ['Full abstract', '#full-abstract', 'summary'],
+    ['Supervision ladder', '#ladder', 'checkers verification certify answer match interpreter vote process reward kernel figure 4'],
+    ['Four research settings', '#settings', 'word problems geometry vision formal proofs discovery checker'],
+    ['Taxonomy', '#taxonomy', 'method tree screening flow classification families figure 5 figure 3 prisma'],
+    ['Survey contents', '#contents', 'table of contents outline chapters figures sections'],
+    ['Benchmarks', '#benchmarks', 'results performance protocol scores figure 14'],
+    ['Paper library', '#papers', 'references bibliography works cited search'],
+    ['Reading list', '#reading', 'saved bookmarks starred export bib'],
+    ['Paper map', 'map/', 'map co-citation graph network clusters'], ['Cite the survey', '#cite', 'bibtex citation cite bib reference'],
+    ['News and updates', '#news', 'history versions preprint arxiv changelog']
+  ]
+  for (const [title, url, words] of sections) add('Sections', 'arrow', title, url === 'map/' ? 'Map' : 'On this page', words, url === 'map/' ? () => { location.href = 'map/' } : () => {
+    if (url === '#full-abstract') $('#full-abstract').open = true
+    go(url)
+  }, { boost:1 })
+  const actions = [
+    [() => dark() ? 'Switch to light mode' : 'Switch to dark mode', 'theme toggle dark light night day mode', () => { modal.close(); $('#theme').click() }],
+    [() => "Copy the survey's BibTeX", 'copy bibtex citation cite clipboard', async () => { modal.close(); if (await copyText($('#bibtex code').textContent)) notify('BibTeX copied') }],
+    [() => 'Download the .bib file', 'download bib bibtex citation', () => { modal.close(); $('#cite a[download]').click() }],
+    [() => 'Read the paper (PDF)', 'read pdf preprint paper open', () => openTab('assets/ai4math.pdf')],
+    [() => 'Open on arXiv', 'arxiv preprint abstract 2606.08728', () => openTab('https://arxiv.org/abs/2606.08728')],
+    [() => 'Discuss on alphaXiv', 'alphaxiv discuss comments', () => openTab('https://www.alphaxiv.org/abs/2606.08728')],
+    [() => 'Open the GitHub paper list', 'github code repository awesome list supplements', () => openTab('https://github.com/Starscream-11813/awesome-AI4Math')],
+    [() => "Copy the authors' emails", 'email contact authors copy address', async () => { modal.close(); if (await copyText(emails.join(', '))) notify('All five addresses copied') }],
+    [() => 'Back to the top', 'top start scroll up', () => go('#overview')]
+  ]
+  for (const [title, words, run] of actions) entries.push({ group:'Actions', glyph:'bolt', title, meta:'Action', text:normalize(title() + ' ' + words), get key() { return normalize(title()) }, run })
+  for (const m of timeline) add('Milestones', 'timeline', m.name, String(m.year), m.summary, () => showPaper(byId.get(m.reference), m))
+  for (const t of topics) add('Research settings', 'list', labels[t.id], 'Four settings', t.title + ' ' + t.question, () => { showTopic(t.id); go('#settings') })
+  for (const f of families) add('Method families', 'map', f.family, f.setting + ' · §' + f.section, [f.subfield, f.note, ...Object.values(f.examples)].join(' '), () => { taxonomy.reveal(f.route); go('#taxonomy') })
+  for (const f of contents.flatMap(c => c.figures || [])) add('Figures', 'image', 'Figure ' + f.number + ': ' + f.title, 'p. ' + f.page, `fig ${f.number} fig. ${f.number} ${f.description}`, () => { modal.close(); outline.open(f.number) }, { number:f.number })
+  const seriesSeen = new Set()
+  const panelNames = { a:'Final answers', b:'Formal proofs', c:'Same model' }
+  for (const r of results) {
+    const key = r.panel[1], id = key + r.series
+    if (seriesSeen.has(id)) continue
+    seriesSeen.add(id)
+    const rows = results.filter(x => x.series === r.series && x.panel[1] === key)
+    add('Benchmarks', 'chart', r.series, panelNames[key], 'benchmark results scores ' + rows.map(x => x.system + ' ' + x.protocol).join(' '), () => { showSeries(key, r.series); go('#benchmarks') })
+  }
+  for (const c of contents.flatMap(s => [s, ...s.children.flatMap(c => [c, ...(c.children || [])])])) add('Survey chapters', 'book', '§' + c.number + ' ' + c.title, 'p. ' + c.page, 'section chapter', () => openTab('assets/ai4math.pdf#page=' + c.page))
+  for (const p of papers) add('References', 'paper', p.title, '[' + p.number + '] · ' + p.year, [p.authors, p.venue, p.year, p.id, ...aliases.get(p.id)].join(' '), () => showPaper(p), { paper:p, alias:[...aliases.get(p.id)].map(normalize) })
+
+  const groupOrder = ['Actions', 'Sections', 'References', 'Milestones', 'Research settings', 'Method families', 'Figures', 'Benchmarks', 'Survey chapters']
+  const caps = { References:8, 'Survey chapters':4, Actions:5 }
+  function rank(q) {
+    const words = q.trim().split(/\s+/).map(normalize).filter(Boolean)
+    const phrase = words.join('')
+    const n = refNumber(q)
+    const nums = words.filter(w => /^\d+$/.test(w))
+    const found = []
+    for (const e of entries) {
+      // A figure number in the query picks out that figure alone.
+      if (e.number && nums.length && !nums.includes(String(e.number))) continue
+      let score = 0
+      if (n && e.paper?.number === n) score = 30
+      else if (words.length && words.every(w => e.text.includes(w))) {
+        score = 1 + (e.boost || 0)
+        const key = e.key
+        if (key === phrase || e.alias?.includes(phrase)) score += 12
+        else if (key.startsWith(phrase) || e.alias?.some(a => a.startsWith(phrase))) score += 6
+        else if (key.includes(phrase)) score += 4
+        else if (e.text.includes(phrase)) score += 2
+        if (e.number && words.includes(String(e.number))) score += 9
+      }
+      if (score) found.push({ e, score })
+    }
+    found.sort((x, y) => y.score - x.score)
+    const groups = new Map()
+    for (const hit of found) {
+      const list = groups.get(hit.e.group) || []
+      if (list.length < (caps[hit.e.group] || 5)) list.push(hit)
+      groups.set(hit.e.group, list)
+    }
+    return [...groups].sort(([a, x], [b, y]) => (y[0].score - x[0].score) || groupOrder.indexOf(a) - groupOrder.indexOf(b))
+  }
   function openSearch() {
-    openModal('Search AI4Math', `<label class="search-field">${icon('search')}<input id="search-all" type="search" autocomplete="off" placeholder="Sections, milestones, chapters and papers" aria-label="Search the website" aria-controls="hits"></label><div id="hits" aria-live="polite"></div>`, 'search-modal')
+    openModal('Search AI4Math', `<label class="search-field">${icon('search')}<input id="search-all" type="search" autocomplete="off" placeholder="Papers, systems, figures, benchmarks, sections or actions" aria-label="Search the website" aria-controls="hits"></label><div id="hits" aria-live="polite"></div><p class="hit-keys"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>`, 'search-modal')
     const input = $('#search-all'), hits = $('#hits')
-    let active = -1
+    let active = -1, shown = []
     const rows = () => [...hits.querySelectorAll('.quick-row')]
     function mark(i) {
       const all = rows()
@@ -436,32 +576,22 @@ async function start() {
       if (n) mark(active < 0 ? (delta > 0 ? 0 : n - 1) : (active + delta + n) % n)
     }
     function search() {
-      const text = normalize(input.value)
-      const group = (title, items) => items.length ? `<div class="hit-group">${title}</div>${items.join('')}` : ''
-      const shortcuts = sectionIndex.filter(s => normalize(s.title).includes(text)).slice(0, text ? 4 : 12).map(s =>
-        `<a class="quick-row" href="${s.url}">${icon('arrow')}<strong>${escape(s.title)}</strong><span>${s.url === 'map/' ? 'Map' : 'On this page'}</span></a>`)
-      const milestones = text ? timeline.filter(m => normalize(m.name + ' ' + m.summary).includes(text)).slice(0, 4).map(m =>
-        `<button class="quick-row" data-ref="${m.reference}" data-milestone>${icon('timeline')}<strong>${escape(m.name)}</strong><span>${m.year}</span></button>`) : []
-      const chapters = text ? chapterIndex.filter(s => normalize(s.title).includes(text)).slice(0, 4).map(s =>
-        `<a class="quick-row" href="assets/ai4math.pdf#page=${s.page}" target="_blank" rel="noopener">${icon('book')}<strong>§${s.number} ${escape(s.title)}</strong><span>p. ${s.page}</span></a>`) : []
-      const refs = text ? matches(input.value) : []
-      const articles = refs.slice(0, 8).map(p => `<button class="quick-row" data-ref="${p.id}">${icon('paper')}<strong>${escape(p.title)}</strong><span>${p.year}</span></button>`)
-      hits.innerHTML = (group('Sections', shortcuts) + group('Milestones', milestones) + group('Survey chapters', chapters) + group('References', articles))
+      const q = input.value
+      const groups = q.trim() ? rank(q) : [['Sections', entries.filter(e => e.group === 'Sections').map(e => ({ e }))], ['Actions', entries.filter(e => e.group === 'Actions').map(e => ({ e }))]]
+      shown = groups.flatMap(([, list]) => list.map(h => h.e))
+      let i = 0
+      hits.innerHTML = groups.map(([name, list]) => `<div class="hit-group">${name}</div>` + list.map(({ e }) =>
+        `<button class="quick-row" data-i="${i++}">${icon(e.glyph)}<strong>${escape(typeof e.title === 'function' ? e.title() : e.title)}</strong><span>${escape(e.meta)}</span></button>`).join('')).join('')
         || '<p class="empty"><span class="tex">∄</span> a match. Try a shorter phrase or another spelling.</p>'
+      const refs = q.trim() ? matches(q) : []
       if (refs.length > 8) {
         const more = document.createElement('button')
         more.className = 'text-link'
         more.innerHTML = `See all ${refs.length} references in the library ${icon('arrow')}`
-        more.onclick = () => {
-          filter.value = ''
-          query.value = input.value
-          renderPapers()
-          modal.close()
-          $('#papers').scrollIntoView()
-        }
+        more.onclick = () => { filter.value = ''; query.value = q; renderPapers(); go('#papers') }
         hits.append(more)
       }
-      mark(text ? 0 : -1)
+      mark(q.trim() ? 0 : -1)
     }
     input.oninput = search
     input.onkeydown = event => {
@@ -469,14 +599,21 @@ async function start() {
       else if (event.key === 'Enter') { event.preventDefault(); (rows()[active] || rows()[0])?.click() }
       else if (event.key === 'Escape') { event.preventDefault(); modal.close() }
     }
-    hits.onclick = event => { if (event.target.closest('a[href^="#"]')) modal.close() }
+    hits.onclick = event => {
+      const row = event.target.closest('.quick-row[data-i]')
+      if (row) shown[Number(row.dataset.i)]?.run()
+    }
     search()
     input.focus()
   }
   $('#search').onclick = openSearch
   document.addEventListener('keydown', e => {
     const typing = e.target.closest('input,select,textarea,[contenteditable]')
-    if (((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) && !e.altKey && !document.querySelector('dialog[open]')) {
+    // Ctrl+K opens the palette from anywhere, over a paper's dialog too; / only
+    // outside text fields and dialogs.
+    const open = document.querySelector('dialog[open]')
+    const palette = e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && (!open || open === modal)
+    if ((palette || (e.key === '/' && !typing && !open)) && !e.altKey) {
       e.preventDefault()
       openSearch()
     }

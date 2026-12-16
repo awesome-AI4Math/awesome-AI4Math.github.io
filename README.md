@@ -18,8 +18,9 @@ The site consists of static HTML, CSS, ES modules and local assets. GitHub Pages
 | Files | Contents |
 | --- | --- |
 | `base.css`, `shared.js`, `theme.js`, `icons.js` | Shared by both pages: fonts, colours, glass, the masthead, the Sky theme toggle, buttons, dialogs, copying and BibTeX highlighting |
-| `index.html`, `home.css`, `site.js`, `surface.js` | The survey page and its hero surfaces |
+| `index.html`, `home.css`, `site.js`, `surface.js` | The survey page and its hero surfaces. `site.js` also holds the site search and command palette (/ or Ctrl+K), whose index covers sections, actions, reference numbers, papers and their short names, milestones, settings, method families, figures, benchmarks and chapters, and the reading list, kept in the browser and exported as one .bib file |
 | `chronology.*`, `taxonomy.*`, `outline.*` | The timeline (Figure 6), the taxonomy (Figures 3 and 5) and the contents with figure previews |
+| `ladder.js` | The supervision ladder (Figure 4): what six checkers certify on the running examples, in the wording of the figure's caption |
 | `map/` | The paper map |
 | `data/`, `assets/` | Survey data, figures, previews, logos, fonts and the PDF |
 

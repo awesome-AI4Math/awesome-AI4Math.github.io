@@ -1,6 +1,6 @@
 import { icon } from '../icons.js'
 import '../theme.js'
-import { highlightBib, copyText } from '../shared.js'
+import { highlightBib, copyText, notify, reading, syncSaves } from '../shared.js'
 
 const $=s=>document.querySelector(s)
 const all=s=>Array.from(document.querySelectorAll(s))
@@ -30,6 +30,12 @@ const getData=async key=>{
   if(!r.ok) throw Error('Unable to load '+key)
   return r.json()
 }
+// Save buttons in the detail pane share the survey page's reading list.
+document.addEventListener('click',e=>{
+  const save=e.target.closest('[data-save]')
+  if(save) notify(reading.toggle(save.dataset.save)?'Saved to your reading list':'Removed from your reading list')
+})
+addEventListener('reading-change',()=>syncSaves())
 document.addEventListener('click',async e=>{
   const button=e.target.closest('.copy')
   if(!button) return
@@ -301,6 +307,7 @@ async function init() {
       ? `<a class="button arxiv small" target="_blank" rel="noopener" href="https://arxiv.org/abs/${safe(arxiv)}">${icon('arxiv')}arXiv</a><a class="button alphaxiv small" target="_blank" rel="noopener" href="https://www.alphaxiv.org/abs/${safe(arxiv)}">${icon('chat')}alphaXiv</a>`
       : `<a class="button pdf small" target="_blank" rel="noopener" href="${safe(p.url)}">${icon('paper')}Paper</a>`]
     if(p.code) links.push(`<a class="button code small" target="_blank" rel="noopener" href="${safe(p.code)}">${icon('github')}Code &amp; data</a>`)
+    links.push(`<button class="pill save-pill" data-save="${safe(p.id)}" aria-pressed="false">${icon('bookmark')}<span class="save-label">Save</span></button>`)
     const section=contents.find(s=>s.number===String(p.excerptSection||p.sections[0]))
     const ref=section?'\u00a7'+section.number+' · '+section.title:'Survey discussion'
     const note=p.milestone?.summary || notes[p.id]
@@ -329,6 +336,7 @@ async function init() {
     </details>`
     panel.hidden=false
     panel.scrollTop=0
+    syncSaves(panel)
     $('#dismiss').onclick=()=>{ choose(null);canvas.focus({preventScroll:true}) }
   }
   function choose(p) {
@@ -368,6 +376,10 @@ async function init() {
     if(selected&&!set.has(selected)) choose(null)
     else if(selected) showPanel(selected)
     $('#date').value=year.value
+    // Keep the address in step with the search, so a shared link reproduces it.
+    const link=new URL(location.href)
+    if(query.value.trim()) link.searchParams.set('q',query.value.trim()); else link.searchParams.delete('q')
+    if(link.href!==location.href) history.replaceState(null,'',link)
     all('[data-k]').forEach(b=>b.setAttribute('aria-pressed',enabled.has(b.dataset.k)))
     all('.counter').forEach(el=>el.textContent=visible.length+' of '+nodes.length+' references')
     $('#no-matches').hidden=!!visible.length

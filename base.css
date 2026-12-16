@@ -367,7 +367,13 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .button.small { --bh:25.6px; --bf:13.5px; border-radius:7px; padding:0 .55em; box-shadow:none }
 .button.small:hover { transform:none }
 .button.arxiv { background:#b31b1b; --tint:#b31b1b }
-.button.pdf { background:#428bca; --tint:#428bca }
+/* Light text reads at 2-3:1 on the green and teal, so those take navy ink, as
+   the homepage's Hugging Face and DOI badges do. The PDF blue keeps white text
+   and sits a shade deeper than the homepage's #428bca, so the white reaches
+   4.6:1; the purples take pure white too. */
+.button.code,.button.web,.button.code:hover,.button.web:hover { color:#16163a }
+.button.pdf,.button.pdf:hover,.button.alphaxiv,.button.alphaxiv:hover { color:#fff }
+.button.pdf { background:#3778ba; --tint:#3778ba }
 .button.code { background:#5cb85c; --tint:#5cb85c }
 .button.web { background:#00a9b8; --tint:#00a9b8 }
 .button.alphaxiv { background:#7a5af5; --tint:#7a5af5 }
@@ -377,7 +383,7 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .button.doi:hover { color:#000 }
 [data-theme=dark] .button.doi,[data-theme=dark] .button.doi:hover { color:#1e1f31 }
 /* The BibTeX tab, with its LaTeX-style logo. */
-.button.bibtex { background:linear-gradient(180deg,#7a70e0,#6258cf); color:#f1f0ff; --tint:#6258cf; box-shadow:inset 0 1px 0 #ffffff3d,0 3px 9px #6962d233 }
+.button.bibtex { background:linear-gradient(180deg,#7a70e0,#6258cf); color:#fff; --tint:#6258cf; box-shadow:inset 0 1px 0 #ffffff3d,0 3px 9px #6962d233 }
 .bibtex-logo { display:inline-block; font:700 1.02em/1 "Latin Modern Roman",var(--display); font-variant:small-caps; letter-spacing:.01em }
 .bibtex-logo .ib { font-size:.92em }
 .bibtex-logo sub { margin:0 -.08em 0 -.12em; font-size:.72em; text-transform:uppercase; vertical-align:.02em; line-height:0 }
@@ -390,9 +396,9 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .pill .icon { width:15px; height:15px }
 .copy-pill {
   display:inline-flex; align-items:center; gap:.4em; height:26px; padding:0 .85em; border-radius:999px;
-  background:#25c0ee; color:#fff; font:600 12.5px/1 var(--sans); transition:background-color .4s;
+  background:#25c0ee; color:#10233a; font:600 12.5px/1 var(--sans); transition:background-color .4s,color .4s;
 }
-.copy-pill:hover,.copy-pill.done { background:#0273af }
+.copy-pill:hover,.copy-pill.done { background:#0273af; color:#fff }
 .copy-pill .icon { width:14px; height:14px }
 
 /* -- Segmented tabs -------------------------------------------------------- */
@@ -428,10 +434,11 @@ input[type=range] { accent-color:var(--accent); cursor:pointer }
   font:700 13px/1.6 var(--mono); white-space:pre; tab-size:2; scrollbar-width:thin;
 }
 .bib code { font:inherit }
-.bib .k { color:#b58900 } .bib .f { color:#268bd2 } .bib .v { color:#2aa198 } .bib .p { color:#93a1a1 }
+.bib .k { color:#8a6800 } .bib .f { color:#1d72b0 } .bib .v { color:#1f7a73 } .bib .p { color:#93a1a1 }
 [data-theme=dark] .bib { border-color:#0b4150; background:#002b36; color:#839496 }
 dialog .bib { white-space:pre-wrap; overflow-wrap:anywhere }
 [data-theme=dark] .bib .p { color:#586e75 }
+[data-theme=dark] .bib .k { color:#b58900 } [data-theme=dark] .bib .f { color:#4a9fe0 } [data-theme=dark] .bib .v { color:#2aa198 }
 
 /* -- Section headers and citation bars, on both pages ---------------------- */
 .section-bar { display:flex; align-items:flex-end; justify-content:space-between; gap:10px 32px; flex-wrap:wrap; margin-bottom:14px }

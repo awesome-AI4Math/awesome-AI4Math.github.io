@@ -54,7 +54,7 @@ export function initOutline({contents}) {
   root.setAttribute('aria-labelledby', 'contents-title')
   root.innerHTML = `
     <div class="section-bar">
-      <div><span class="eyebrow"><b>4</b> Inside the paper</span><h2 id="contents-title">Survey contents</h2></div>
+      <div><span class="eyebrow"><b>5</b> Inside the paper</span><h2 id="contents-title">Survey contents</h2></div>
       <p class="description">Select a section to show its subsections. <span class="toc-desktop">Hover a heading to preview a related figure.</span><span class="toc-mobile">Tap the picture icon to view a related figure.</span> Page numbers open the PDF.</p>
     </div>
     <div class="toc-layout">
@@ -210,4 +210,6 @@ export function initOutline({contents}) {
   zoom.onclick = event => setZoom(zoom.getAttribute('aria-pressed') !== 'true', event)
   scale.onclick = () => setZoom(zoom.getAttribute('aria-pressed') !== 'true')
   select(9)
+  // Open a figure in the viewer, as the site search does.
+  return { open(number) { select(number); enlarge() } }
 }

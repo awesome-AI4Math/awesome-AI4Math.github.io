@@ -63,6 +63,8 @@ test(page?'Searchable co-citation map':'Interactive survey',async()=>{
     globalThis[key]=typeof win[key]==='function'?win[key].bind(win):win[key]
   }
   globalThis.addEventListener=win.addEventListener.bind(win)
+  globalThis.dispatchEvent=win.dispatchEvent.bind(win)
+  globalThis.CustomEvent=win.CustomEvent
   globalThis.removeEventListener=win.removeEventListener.bind(win)
   Object.defineProperty(globalThis.navigator,'clipboard',{value:{writeText:t=>{copied=t}}})
   class Observer { observe(){} }
@@ -127,6 +129,18 @@ test(page?'Searchable co-citation map':'Interactive survey',async()=>{
     assert($('#zeta').classList.contains('play'))
     assert($('.visitors-link[href="https://mapmyvisitors.com/web/1ca3d"]'))
     assert($('.map-poster video[data-light][data-dark]'))
+    assert($('.repo-meta .awesome-mark path'))
+    assert.equal(count('#ladder [role=tab]'),6)
+    click('#rung-f')
+    assert($('#rung-view').textContent.includes('fidelity'))
+    assert.equal($('#rung-f').getAttribute('aria-selected'),'true')
+    click('#paper-list .save')
+    assert.equal($('#reading b').textContent,'1')
+    send('#filter','saved','change')
+    assert.equal(count('.paper'),1)
+    click('#paper-list .save')
+    assert.equal($('#reading b').textContent,'0')
+    send('#filter','','change')
     assert.equal(count('.toc-row'),88)
     click('.ct-point')
     assert.equal($('#ct-pop').hidden,false)
@@ -168,7 +182,16 @@ test(page?'Searchable co-citation map':'Interactive survey',async()=>{
     assert.match($('#result-count').textContent,/11–20/)
     assert.equal(count('.paper'),10)
     click('#search');send('#search-all','FunSearch')
-    assert(count('#hits [data-milestone]')>0)
+    assert([...document.querySelectorAll('#hits .hit-group')].some(g=>g.textContent==='Milestones'))
+    // The searches a review found wanting, each with the result it should lead with.
+    const top=q=>{ send('#search-all',q); return $('#hits .quick-row strong')?.textContent||'' }
+    assert.match(top('BibTeX'),/BibTeX|Cite the survey/)
+    assert.match(top('[75]'),/Mechanization of Theorem-Proving/)
+    assert.match(top('OmegaPRM'),/Process Supervision/i)
+    assert.match(top('HTPS'),/HyperTree/i)
+    assert.match(top('Figure 3'),/^Figure 3:/)
+    assert.match(top('AIME 2024'),/AIME 2024/)
+    assert.match(top('dark mode'),/Switch to (dark|light) mode/)
     $('#search-all').dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
     assert.equal($('#modal').open,false)
   }
