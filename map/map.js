@@ -305,7 +305,7 @@ async function init() {
     const related=p.related.filter(n=>visible.includes(n)).sort((a,b)=>b.count-a.count)
     const links=[arxiv
       ? `<a class="button arxiv small" target="_blank" rel="noopener" href="https://arxiv.org/abs/${safe(arxiv)}">${icon('arxiv')}arXiv</a><a class="button alphaxiv small" target="_blank" rel="noopener" href="https://www.alphaxiv.org/abs/${safe(arxiv)}">${icon('alphaxiv')}alphaXiv</a>`
-      : `<a class="button pdf small" target="_blank" rel="noopener" href="${safe(p.url)}">${icon('paper')}Paper</a>`]
+      : `<a class="button pdf small" target="_blank" rel="noopener" href="${safe(p.url)}">${icon('pdf')}Paper</a>`]
     if(p.code) links.push(`<a class="button code small" target="_blank" rel="noopener" href="${safe(p.code)}">${icon('github')}Code &amp; data</a>`)
     links.push(`<button class="pill save-pill" data-save="${safe(p.id)}" aria-pressed="false">${icon('bookmark')}<span class="save-label">Save</span></button>`)
     const section=contents.find(s=>s.number===String(p.excerptSection||p.sections[0]))
@@ -362,7 +362,7 @@ async function init() {
       return `<details data-key="${k}" ${openKeys.has(k)||visible.length<=20?'open':''}>
         <summary>${shape(k)}${families[k][0]} <span>${items.length}</span> ${icon('down')}</summary>
         ${items.map(p=>`<div class="item"><span>${p.year}</span><button data-n="${p.number}">${safe(p.title)}
-          <small>${safe(p.authors)} · ${safe(p.venue)}</small></button><a class="button pdf small" target="_blank" rel="noopener" href="${safe(p.url)}">${icon('paper')}Paper</a></div>`).join('')}
+          <small>${safe(p.authors)} · ${safe(p.venue)}</small></button><a class="button pdf small" target="_blank" rel="noopener" href="${safe(p.url)}">${icon('pdf')}Paper</a></div>`).join('')}
       </details>`
     }).join('') || '<p class="empty">No papers match these filters.</p>'
   }

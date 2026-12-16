@@ -109,6 +109,7 @@ test(page?'Searchable co-citation map':'Interactive survey',async()=>{
     send('#map-search','AlphaGeometry')
     await delay(140)
     assert(count('#groups .item')>0&&count('#groups .item')<30)
+    assert.equal(count('#groups .button.pdf .icon-pdf'),count('#groups .item'),'Paper buttons wear the PDF mark')
     click('#groups .item button')
     assert.equal($('#inspect').hidden,false)
     assert.match(location.search,/paper=/)
@@ -151,6 +152,7 @@ test(page?'Searchable co-citation map':'Interactive survey',async()=>{
     assert.equal(count('.ct-item'),44)
     click('.ct-item [data-ref]')
     assert($('#modal .citation code').textContent.includes('bobrow1964'))
+    assert($('#modal .button.pdf .icon-pdf'),'Paper button wears the PDF mark')
     click('#close')
     assert.equal($('#full-abstract').open,false)
     $('#full-abstract').open=true

@@ -261,7 +261,7 @@ function sourceButtons(p, small = true) {
   const size = small ? ' small' : ''
   const out = id
     ? [`<a class="button arxiv${size}" href="https://arxiv.org/abs/${escape(id)}" target="_blank" rel="noopener">${icon('arxiv')}arXiv</a>`]
-    : [`<a class="button pdf${size}" href="${escape(p.url)}" target="_blank" rel="noopener">${icon('paper')}Paper</a>`]
+    : [`<a class="button pdf${size}" href="${escape(p.url)}" target="_blank" rel="noopener">${icon('pdf')}Paper</a>`]
   if (!small && id) out.push(`<a class="button alphaxiv${size}" href="https://www.alphaxiv.org/abs/${escape(id)}" target="_blank" rel="noopener">${icon('alphaxiv')}alphaXiv</a>`)
   return out.join('')
 }
