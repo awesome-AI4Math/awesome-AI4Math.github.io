@@ -367,15 +367,20 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .button.small { --bh:25.6px; --bf:13.5px; border-radius:7px; padding:0 .55em; box-shadow:none }
 .button.small:hover { transform:none }
 .button.arxiv { background:#b31b1b; --tint:#b31b1b }
-/* Every coloured button takes white text, as on the homepage; only the yellow
-   DOI badge takes black. The blue, green and teal sit a shade deeper than the
-   homepage's #428bca, #5cb85c and #00a9b8, so that white reaches 4.6:1. */
-.button.pdf,.button.code,.button.web,.button.alphaxiv,
-.button.pdf:hover,.button.code:hover,.button.web:hover,.button.alphaxiv:hover { color:#fff }
+/* The coloured buttons take white text, as on the homepage. The GitHub button
+   wears GitHub's own button green (Primer: #1f883d, #238636 in dark mode). */
+.button.pdf,.button.code,.button.web,
+.button.pdf:hover,.button.code:hover,.button.web:hover { color:#fff }
 .button.pdf { background:#3778ba; --tint:#3778ba }
-.button.code { background:#398439; --tint:#398439 }
+.button.code { background:#1f883d; --tint:#1f883d }
+[data-theme=dark] .button.code { background:#238636; --tint:#238636 }
 .button.web { background:#1a7f8a; --tint:#1a7f8a }
-.button.alphaxiv { background:#7a5af5; --tint:#7a5af5 }
+/* The alphaXiv badge: alphaXiv's mark and red (#9a2036) on its off-white. */
+.button.alphaxiv,.button.alphaxiv:hover { background:#fdfbfb; color:#9a2036; --tint:#9a203699; box-shadow:inset 0 0 0 1px #9a203638,0 6px 14px -8px var(--tint) }
+.button.alphaxiv.small { box-shadow:inset 0 0 0 1px #9a203638 }
+.button .icon-alphaxiv { width:1.42em; height:1em }
+.button .icon-arxiv { width:.875em; height:1em }
+.button .icon-pdf { width:.75em; height:1em }
 /* The DOI badge: Academicons' DOI mark, as on the homepage, in black on DOI yellow. */
 .button.doi { width:var(--bh,34px); padding:0; background:#fcb520; color:#000; --tint:#fcb520 }
 .button.doi .doi-mark { width:66%; height:66%; fill:currentColor }
@@ -385,7 +390,8 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .button.bibtex { background:linear-gradient(180deg,#7a70e0,#6258cf); color:#fff; --tint:#6258cf; box-shadow:inset 0 1px 0 #ffffff3d,0 3px 9px #6962d233 }
 .bibtex-logo { display:inline-block; font:700 1.02em/1 "Latin Modern Roman",var(--display); font-variant:small-caps; letter-spacing:.01em }
 .bibtex-logo .ib { font-size:.92em }
-.bibtex-logo sub { margin:0 -.08em 0 -.12em; font-size:.72em; text-transform:uppercase; vertical-align:.02em; line-height:0 }
+/* TeX as LaTeX sets it, T\kern-.1667em\lower.5ex\hbox{E}\kern-.125emX: a full-size E dropped half an x-height. */
+.bibtex-logo sub { margin:0 -.125em 0 -.1667em; font-size:1em; text-transform:uppercase; vertical-align:-.5ex; line-height:0 }
 .pill {
   display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px;
   font:600 13.5px/1 var(--sans); color:var(--ink); background:var(--glass-solid);
@@ -395,9 +401,9 @@ html.theme-switching::view-transition-group(root) { animation-duration:1.6s }
 .pill .icon { width:15px; height:15px }
 .copy-pill {
   display:inline-flex; align-items:center; gap:.4em; height:26px; padding:0 .85em; border-radius:999px;
-  background:#25c0ee; color:#10233a; font:600 12.5px/1 var(--sans); transition:background-color .4s,color .4s;
+  background:#25c0ee; color:#fff; font:600 12.5px/1 var(--sans); transition:background-color .4s;
 }
-.copy-pill:hover,.copy-pill.done { background:#0273af; color:#fff }
+.copy-pill:hover,.copy-pill.done { background:#0273af }
 .copy-pill .icon { width:14px; height:14px }
 
 /* -- Segmented tabs -------------------------------------------------------- */

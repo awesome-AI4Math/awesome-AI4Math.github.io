@@ -153,6 +153,17 @@ if (zeta) {
   zeta.querySelector('.zeta-play').addEventListener('click', play)
 }
 
+// -- "Last update", as on the homepage, in Dhaka time. GitHub Pages stamps each
+// deploy in the page's Last-Modified header, which the browser exposes here.
+const stamp = $('#updated'), updated = new Date(document.lastModified)
+if (stamp && !isNaN(updated)) {
+  const part = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Dhaka', weekday:'short', day:'2-digit', month:'short',
+    year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' }).formatToParts(updated).map(p => [p.type, p.value]))
+  stamp.dateTime = updated.toISOString()
+  stamp.textContent = `${part.weekday}, ${part.day} ${part.month} ${part.year} ${part.hour}:${part.minute}:${part.second} +0600 (Bangladesh Standard Time)`
+  stamp.parentElement.hidden = false
+}
+
 // -- The visitor map from mapmyvisitors.com, in the colours of the homepage's
 // widget. Like the homepage's, it loads after the page, so it never holds the
 // page up. It replaces the link only once it has drawn something, so a
@@ -251,7 +262,7 @@ function sourceButtons(p, small = true) {
   const out = id
     ? [`<a class="button arxiv${size}" href="https://arxiv.org/abs/${escape(id)}" target="_blank" rel="noopener">${icon('arxiv')}arXiv</a>`]
     : [`<a class="button pdf${size}" href="${escape(p.url)}" target="_blank" rel="noopener">${icon('paper')}Paper</a>`]
-  if (!small && id) out.push(`<a class="button alphaxiv${size}" href="https://www.alphaxiv.org/abs/${escape(id)}" target="_blank" rel="noopener">${icon('chat')}alphaXiv</a>`)
+  if (!small && id) out.push(`<a class="button alphaxiv${size}" href="https://www.alphaxiv.org/abs/${escape(id)}" target="_blank" rel="noopener">${icon('alphaxiv')}alphaXiv</a>`)
   return out.join('')
 }
 
@@ -503,7 +514,7 @@ async function start() {
     [() => dark() ? 'Switch to light mode' : 'Switch to dark mode', 'theme toggle dark light night day mode', () => { modal.close(); $('#theme').click() }],
     [() => "Copy the survey's BibTeX", 'copy bibtex citation cite clipboard', async () => { modal.close(); if (await copyText($('#bibtex code').textContent)) notify('BibTeX copied') }],
     [() => 'Download the .bib file', 'download bib bibtex citation', () => { modal.close(); $('#cite a[download]').click() }],
-    [() => 'Read the paper (PDF)', 'read pdf preprint paper open', () => openTab('assets/ai4math.pdf')],
+    [() => 'Read the paper (PDF)', 'read pdf preprint paper open', () => openTab('https://arxiv.org/pdf/2606.08728')],
     [() => 'Open on arXiv', 'arxiv preprint abstract 2606.08728', () => openTab('https://arxiv.org/abs/2606.08728')],
     [() => 'Discuss on alphaXiv', 'alphaxiv discuss comments', () => openTab('https://www.alphaxiv.org/abs/2606.08728')],
     [() => 'Open the GitHub paper list', 'github code repository awesome list supplements', () => openTab('https://github.com/Starscream-11813/awesome-AI4Math')],

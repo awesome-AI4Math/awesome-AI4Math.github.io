@@ -317,7 +317,8 @@ h1 em.gloss::after {
    critical line lights up as the curve passes through 0, at its share of the
    curve's length (--at). The figure is a button that replays it. ---------- */
 .finale { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:18px 28px; padding-top:14px }
-.colophon { max-width:270px; font-size:13.5px; line-height:1.5; color:var(--quiet) }
+.colophon { max-width:300px; font-size:13.5px; line-height:1.5; color:var(--quiet); text-wrap:pretty }
+.colophon .updated { display:block; margin-top:.35em }
 .zeta { margin:0; text-align:center }
 .zeta-play { display:block; margin:0 auto; border-radius:16px; cursor:pointer }
 .zeta-play:focus-visible { outline-offset:4px }

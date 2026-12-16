@@ -1,6 +1,6 @@
 # AI4Math
 
-Companion website for [Artificial Intelligence for Mathematical Reasoning](https://arxiv.org/abs/2606.08728). The reader opens the local v5 preview. The arXiv link opens the public record.
+Companion website for [Artificial Intelligence for Mathematical Reasoning](https://arxiv.org/abs/2606.08728). The PDF button opens the paper on arXiv; links to particular pages and figures open the bundled v5 preview, so their page numbers stay exact.
 
 ## Local development
 
@@ -53,6 +53,6 @@ The link previews (`assets/previews/social.jpg` and `map-social.jpg`, 1200 × 63
 
 ## Credits
 
-The [Continuous LM survey](https://continuous-lm.github.io/) and [Syed Rifat Raiyan's homepage](https://starscream-11813.github.io/) inspired the design. The survey supplies the figures, literature, data and diagram colors.
+The [Continuous LM survey](https://continuous-lm.github.io/), with Sophia Tang's [map](https://continuous-lm.github.io/map/), and [Syed Rifat Raiyan's homepage](https://starscream-11813.github.io/) inspired the design. The footer's "Last update" reads the Last-Modified time GitHub Pages gives each deploy. The survey supplies the figures, literature, data and diagram colors.
 
-The IUT [crest](https://github.com/Starscream-11813/Starscream-11813.github.io/blob/main/images/iut_big.png) and [wordmark](https://github.com/Starscream-11813/Starscream-11813.github.io/blob/main/images/iut_writing.png) come from the author's homepage assets. The [University of Manchester logo](https://assets.manchester.ac.uk/corporate/images/design/logo-university-of-manchester.png) comes from the university. The site serves its fonts locally, with their licenses in `assets/fonts/`: subsets of Latin Modern Roman and Latin Modern Math (the paper's own typefaces) for the title, numerals and equations, TeX Gyre Pagella for readers without an installed Palatino, Titillium Web for buttons and labels, and Courier Prime for BibTeX. The Palatino setup, the button family, the BibTeX logo and the Sky theme toggle follow the first author's homepage. The logo is a golden rectangle cut into Fibonacci squares, with the golden spiral drawn through them.
+The IUT [crest](https://github.com/Starscream-11813/Starscream-11813.github.io/blob/main/images/iut_big.png) and [wordmark](https://github.com/Starscream-11813/Starscream-11813.github.io/blob/main/images/iut_writing.png) come from the author's homepage assets. The [University of Manchester logo](https://assets.manchester.ac.uk/corporate/images/design/logo-university-of-manchester.png) comes from the university. The site serves its fonts locally, with their licenses in `assets/fonts/`: subsets of Latin Modern Roman and Latin Modern Math (the paper's own typefaces) for the title, numerals and equations, TeX Gyre Pagella for readers without an installed Palatino, Titillium Web for buttons and labels, and Courier Prime for BibTeX. The Palatino setup, the button family, the BibTeX logo and the Sky theme toggle follow the first author's homepage. The arXiv and DOI marks come from [Academicons](https://jpswalsh.github.io/academicons/) 1.9.4 (SIL OFL 1.1) and the PDF icon from [Font Awesome Free](https://fontawesome.com/license/free) 5 (CC BY 4.0), as on the homepage; the alphaXiv mark comes from alphaxiv.org. The logo is a golden rectangle cut into Fibonacci squares, with the golden spiral drawn through them.

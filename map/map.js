@@ -304,7 +304,7 @@ async function init() {
     const arxiv=p.url.match(/arxiv\.org\/(?:pdf|abs)\/([0-9.]+(?:v\d+)?)/i)?.[1]
     const related=p.related.filter(n=>visible.includes(n)).sort((a,b)=>b.count-a.count)
     const links=[arxiv
-      ? `<a class="button arxiv small" target="_blank" rel="noopener" href="https://arxiv.org/abs/${safe(arxiv)}">${icon('arxiv')}arXiv</a><a class="button alphaxiv small" target="_blank" rel="noopener" href="https://www.alphaxiv.org/abs/${safe(arxiv)}">${icon('chat')}alphaXiv</a>`
+      ? `<a class="button arxiv small" target="_blank" rel="noopener" href="https://arxiv.org/abs/${safe(arxiv)}">${icon('arxiv')}arXiv</a><a class="button alphaxiv small" target="_blank" rel="noopener" href="https://www.alphaxiv.org/abs/${safe(arxiv)}">${icon('alphaxiv')}alphaXiv</a>`
       : `<a class="button pdf small" target="_blank" rel="noopener" href="${safe(p.url)}">${icon('paper')}Paper</a>`]
     if(p.code) links.push(`<a class="button code small" target="_blank" rel="noopener" href="${safe(p.code)}">${icon('github')}Code &amp; data</a>`)
     links.push(`<button class="pill save-pill" data-save="${safe(p.id)}" aria-pressed="false">${icon('bookmark')}<span class="save-label">Save</span></button>`)
