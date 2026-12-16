@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>AI4Math</title>
+  <!-- The tab icon: the golden rectangle cut into Fibonacci squares (8, 5, 3,
+       2, 1, 1) with the golden spiral through them, in white glass on the
+       site's gradient, so it reads on light and dark tab strips alike. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a9ff0"/>
+      <stop offset=".55" stop-color="#6a55ea"/>
+      <stop offset="1" stop-color="#c04ad6"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#plate)"/>
+  <rect x="1" y="1" width="62" height="31" rx="15" fill="#fff" fill-opacity=".08"/>
+  <g transform="translate(5.5 15.5) scale(4.07)">
+    <g fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".55" stroke-width=".22">
+      <rect width="8" height="8" rx=".55"/>
+      <rect x="8" width="5" height="5" rx=".45"/>
+      <rect x="10" y="5" width="3" height="3" rx=".35"/>
+      <rect x="8" y="6" width="2" height="2" rx=".25"/>
+      <rect x="8" y="5" width="1" height="1" rx=".15"/>
+      <rect x="9" y="5" width="1" height="1" rx=".15"/>
+    </g>
+    <path d="M0 8A8 8 0 0 1 8 0A5 5 0 0 1 13 5A3 3 0 0 1 10 8A2 2 0 0 1 8 6A1 1 0 0 1 9 5A1 1 0 0 1 10 6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
+  </g>
+</svg>

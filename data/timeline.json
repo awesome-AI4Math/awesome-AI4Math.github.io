@@ -1,0 +1,354 @@
+[
+  {
+    "name": "STUDENT",
+    "year": 1964,
+    "topic": "word",
+    "summary": "Daniel Bobrow’s program used handwritten rules to translate algebra word problems in English into equations it could solve.",
+    "reference": "bobrow1964natural",
+    "page": 7
+  },
+  {
+    "name": "WordPro",
+    "year": 1985,
+    "topic": "word",
+    "summary": "Four patterns described how quantities relate or change, giving the program a way to interpret single-step arithmetic problems.",
+    "reference": "fletcher1985understanding",
+    "page": 7
+  },
+  {
+    "name": "ROBUST",
+    "year": 2007,
+    "topic": "word",
+    "summary": "Six patterns helped the solver handle multistep stories that included details irrelevant to the calculation.",
+    "reference": "bakman2007robust",
+    "page": 7
+  },
+  {
+    "name": "ARIS",
+    "year": 2014,
+    "topic": "word",
+    "summary": "The solver classified verbs into seven groups to track how quantities moved between containers as a story unfolded.",
+    "reference": "hosseini2014learning",
+    "page": 7
+  },
+  {
+    "name": "Equation templates",
+    "year": 2014,
+    "topic": "word",
+    "summary": "Kushman and colleagues trained a model to choose an equation template and fill its slots with numbers from several sentences.",
+    "reference": "kushman2014learning",
+    "page": 10
+  },
+  {
+    "name": "ALGES",
+    "year": 2015,
+    "topic": "word",
+    "summary": "An optimization algorithm searched for equation trees whose individual parts and overall structure fit the story.",
+    "reference": "koncel2015parsing",
+    "page": 11
+  },
+  {
+    "name": "GEOS",
+    "year": 2015,
+    "topic": "visual",
+    "summary": "The solver weighed evidence from text and diagrams to select geometric relationships, then checked whether those relationships could hold together.",
+    "reference": "seo2015solving",
+    "page": 21
+  },
+  {
+    "name": "DNS and Math23K",
+    "year": 2017,
+    "topic": "word",
+    "summary": "Wang and colleagues trained a neural network to translate questions into equations and released Math23K, a collection of 23,161 problems.",
+    "reference": "wang2017deep",
+    "page": 11
+  },
+  {
+    "name": "GTS",
+    "year": 2019,
+    "topic": "word",
+    "summary": "The solver built an expression tree from the top down, splitting the goal into smaller ones while preserving valid syntax.",
+    "reference": "xie2019goal",
+    "page": 11
+  },
+  {
+    "name": "Graph2Tree",
+    "year": 2020,
+    "topic": "word",
+    "summary": "One graph linked quantities to their descriptive words while a second graph connected larger numbers to smaller ones.",
+    "reference": "zhang2020graph",
+    "page": 11
+  },
+  {
+    "name": "GPT-f",
+    "year": 2020,
+    "topic": "proof",
+    "summary": "A language model trained on Metamath proofs proposed proof steps and learned from its own successful searches.",
+    "reference": "polu2020generative",
+    "page": 23
+  },
+  {
+    "name": "InterGPS",
+    "year": 2021,
+    "topic": "visual",
+    "summary": "The system extracted facts from text and diagrams, predicted which theorems to apply and handed the calculation to a symbolic solver.",
+    "reference": "lu2021inter",
+    "page": 21
+  },
+  {
+    "name": "MWP-BERT",
+    "year": 2021,
+    "topic": "word",
+    "summary": "Further training on Ape210K helped BERT interpret word problems before a tree decoder assembled the corresponding expressions.",
+    "reference": "liang2021mwp",
+    "page": 12
+  },
+  {
+    "name": "MiniF2F",
+    "year": 2021,
+    "topic": "proof",
+    "summary": "A shared collection of 488 formal competition problems let researchers compare theorem provers across different proof assistants.",
+    "reference": "zheng2022minif2f",
+    "page": 30
+  },
+  {
+    "name": "Generate & Rank",
+    "year": 2021,
+    "topic": "word",
+    "summary": "A single BART model learned to generate several possible expressions and rank them before committing to an answer.",
+    "reference": "shen2021generate",
+    "page": 12
+  },
+  {
+    "name": "GSM8K verifiers",
+    "year": 2021,
+    "topic": "language",
+    "summary": "Cobbe and colleagues paired a grade-school math benchmark with a trained verifier that scored multiple solutions sampled from GPT-3.",
+    "reference": "cobbe2021training",
+    "page": 12
+  },
+  {
+    "name": "Chain-of-thought prompting",
+    "year": 2022,
+    "topic": "language",
+    "summary": "Showing PaLM eight worked examples with intermediate steps helped it solve unfamiliar multistep arithmetic problems on GSM8K.",
+    "reference": "wei2022chain",
+    "page": 14
+  },
+  {
+    "name": "Minerva",
+    "year": 2022,
+    "topic": "language",
+    "summary": "Further training on arXiv papers, mathematical web pages and code improved PaLM’s performance on MATH without external tools.",
+    "reference": "lewkowycz2022solving",
+    "page": 18
+  },
+  {
+    "name": "PAL",
+    "year": 2022,
+    "topic": "language",
+    "summary": "With a few examples and greedy decoding, Codex generated Python programs that achieved 72.0% accuracy on GSM8K after execution.",
+    "reference": "gao2023pal",
+    "page": 14
+  },
+  {
+    "name": "Program of Thoughts",
+    "year": 2022,
+    "topic": "language",
+    "summary": "The model expressed its solution as Python code, leaving an interpreter to carry out the arithmetic.",
+    "reference": "chen2022program",
+    "page": 14
+  },
+  {
+    "name": "PGPSNet",
+    "year": 2023,
+    "topic": "visual",
+    "summary": "Its companion dataset PGPS9K paired 9,022 geometry problems with detailed diagram annotations and programs that solve them.",
+    "reference": "zhang2023pgpsnet",
+    "page": 22
+  },
+  {
+    "name": "PRM800K",
+    "year": 2023,
+    "topic": "language",
+    "summary": "About 800,000 human judgments on individual solution steps gave researchers training data for models that locate reasoning errors.",
+    "reference": "lightman2023verify",
+    "page": 18
+  },
+  {
+    "name": "Multi-agent debate",
+    "year": 2023,
+    "topic": "language",
+    "summary": "Several model instances proposed answers, exchanged arguments over multiple rounds and revised their solutions in response to one another.",
+    "reference": "du2023multiagentdebate",
+    "page": 15
+  },
+  {
+    "name": "LeanDojo",
+    "year": 2023,
+    "topic": "proof",
+    "summary": "The environment let ReProver retrieve relevant results from Lean’s mathematical library when choosing the next proof step.",
+    "reference": "yang2023leandojo",
+    "page": 23
+  },
+  {
+    "name": "ToRA",
+    "year": 2023,
+    "topic": "language",
+    "summary": "Training on solutions distilled from GPT-4 taught the model to alternate written reasoning with tool calls throughout a calculation.",
+    "reference": "gou2024tora",
+    "page": 14
+  },
+  {
+    "name": "MathVista",
+    "year": 2023,
+    "topic": "visual",
+    "summary": "The benchmark drew 6,141 examples from 31 datasets to test mathematical reasoning across diagrams, charts, plots and tables.",
+    "reference": "lu2024mathvista",
+    "page": 22
+  },
+  {
+    "name": "FunSearch",
+    "year": 2023,
+    "topic": "discovery",
+    "summary": "By evolving a Python function, FunSearch found an eight-dimensional cap set of 512 vectors, surpassing the previous record of 496.",
+    "reference": "romera2024funsearch",
+    "page": 26
+  },
+  {
+    "name": "AlphaGeometry",
+    "year": 2024,
+    "topic": "visual",
+    "summary": "A language model proposed auxiliary constructions that helped a symbolic reasoner solve 25 of 30 human-formalized Olympiad geometry problems.",
+    "reference": "trinh2024alphageometry",
+    "page": 21
+  },
+  {
+    "name": "DeepSeekMath",
+    "year": 2024,
+    "topic": "language",
+    "summary": "The team introduced GRPO, a training method that compares rewards within a group of sampled solutions to the same problem.",
+    "reference": "shao2024deepseekmath",
+    "page": 19
+  },
+  {
+    "name": "DeepSeek-Prover",
+    "year": 2024,
+    "topic": "proof",
+    "summary": "The team generated eight million Lean 4 statement and proof pairs from competition problems to train a neural prover.",
+    "reference": "xin2024deepseekprover",
+    "page": 24
+  },
+  {
+    "name": "Mixture-of-Agents",
+    "year": 2024,
+    "topic": "language",
+    "summary": "Models worked in layers, with each layer reading the previous group’s responses before producing its own answers.",
+    "reference": "wang2024moa",
+    "page": 15
+  },
+  {
+    "name": "AlphaProof",
+    "year": 2024,
+    "topic": "proof",
+    "summary": "After experts translated the problems into Lean, AlphaProof solved three at the 2024 IMO, including the hardest one.",
+    "reference": "hubert2025alphaproof",
+    "page": 25
+  },
+  {
+    "name": "AlphaGeometry2",
+    "year": 2024,
+    "topic": "visual",
+    "summary": "Solving the geometry problem at the 2024 IMO brought the combined score with AlphaProof to 28 of 42 points, equivalent to silver.",
+    "reference": "chervonyi2025alphageometry2",
+    "page": 25
+  },
+  {
+    "name": "OpenAI o1",
+    "year": 2024,
+    "topic": "language",
+    "summary": "OpenAI reported that o1 improved as researchers increased both reinforcement learning during training and the time spent reasoning on each problem.",
+    "reference": "openai2024o1",
+    "page": 19
+  },
+  {
+    "name": "DeepSeek-R1",
+    "year": 2025,
+    "topic": "language",
+    "summary": "DeepSeek combined supervised training with reinforcement learning from checkable answers to teach an open model to revisit its reasoning.",
+    "reference": "guo2025deepseekr1",
+    "page": 19
+  },
+  {
+    "name": "DeepSeek-Prover-V2",
+    "year": 2025,
+    "topic": "proof",
+    "summary": "The prover split problems into smaller goals and solved 47 of 658 PutnamBench problems with up to 1,024 attempts each.",
+    "reference": "ren2025deepseekproverv2",
+    "page": 24
+  },
+  {
+    "name": "AlphaEvolve",
+    "year": 2025,
+    "topic": "discovery",
+    "summary": "Evolving entire programs uncovered an algorithm that multiplies two four-by-four complex matrices using just 48 scalar multiplications.",
+    "reference": "novikov2025alphaevolve",
+    "page": 26
+  },
+  {
+    "name": "MINT-CoT",
+    "year": 2025,
+    "topic": "visual",
+    "summary": "Before each reasoning step, the model selected relevant parts of the original image, such as a line segment or angle label.",
+    "reference": "chen2025mintcot",
+    "page": 22
+  },
+  {
+    "name": "Gemini Deep Think",
+    "year": 2025,
+    "topic": "language",
+    "summary": "An advanced version solved five of six problems in natural language at the 2025 IMO, earning a gold-level score of 35/42.",
+    "reference": "deepmind2025geminideepthink",
+    "page": 19
+  },
+  {
+    "name": "Hilbert",
+    "year": 2025,
+    "topic": "proof",
+    "summary": "When a Lean proof failed, a general reasoning model split the problem into smaller goals and used verifier feedback to guide repairs.",
+    "reference": "varambally2026hilbert",
+    "page": 24
+  },
+  {
+    "name": "Aristotle",
+    "year": 2025,
+    "topic": "proof",
+    "summary": "Aristotle proved a special case of Erdős problem #1026 in Lean about two days before a collaboration produced the full answer.",
+    "reference": "achim2025aristotle",
+    "page": 27
+  },
+  {
+    "name": "Erdős #728",
+    "year": 2026,
+    "topic": "discovery",
+    "summary": "Aristotle formalized GPT-5.2 Pro’s argument in Lean, and a later literature review connected the method to earlier work by Pomerance.",
+    "reference": "sothanaphan2026resolution",
+    "page": 27
+  },
+  {
+    "name": "MARS-GPS",
+    "year": 2026,
+    "topic": "visual",
+    "summary": "The system checked intermediate calculations in Python and combined eight candidate solutions to reach a reported 88.8% accuracy on Geometry3K.",
+    "reference": "siddique2026marsgps",
+    "page": 22
+  },
+  {
+    "name": "SU-01",
+    "year": 2026,
+    "topic": "language",
+    "summary": "In the authors’ evaluation, giving the same model more computation at test time raised its overall IMO-ProofBench score from 57.6% to 70.2%.",
+    "reference": "li2026su01",
+    "page": 19
+  }
+]

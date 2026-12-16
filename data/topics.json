@@ -1,0 +1,42 @@
+[
+  {
+    "id": "word",
+    "title": "Math word problems",
+    "question": "Which numbers belong in the equation, and which can we ignore?",
+    "body": "A library with four reading rooms receives 12 boxes of 25 books each. How many new books arrived? Early solvers used handwritten rules to assign each number a role. Later models learned to build expression trees, and today’s language models can propose several solutions for a verifier to rank.",
+    "example": "Patel and colleagues tested Graph2Tree with RoBERTa embeddings on two arithmetic benchmarks. The same solver reached 88.7% accuracy on MAWPS but only 43.8% on SVAMP, a collection of simple variations on ASDiv-A problems with one unknown.",
+    "takeaway": "Changing the number of reading rooms should leave the answer alone. Adding a box should change it.",
+    "page": 38,
+    "references": ["bobrow1964natural", "roy2016solving", "zhang2020graph", "patel2021nlp", "cobbe2021training"]
+  },
+  {
+    "id": "visual",
+    "title": "Geometry and visual mathematics",
+    "question": "Did the solver read the angle label correctly?",
+    "body": "Some geometry solvers start with facts a person has already translated into symbols. Others extract those facts from a diagram and its accompanying text before applying theorems. Newer vision and language models can revisit a specific angle, line segment or chart label as they reason.",
+    "example": "On the Geometry3K test set, InterGPS answered 57.5% of questions correctly when it interpreted both the text and the diagram itself. Giving it human annotations for the text alone raised accuracy to 58.0%. Annotating the diagram alone raised it to 75.0%.",
+    "takeaway": "Every deduction can be valid even when a misread label changes the problem.",
+    "page": 21,
+    "references": ["seo2015solving", "lu2021inter", "trinh2024alphageometry", "lu2024mathvista", "chen2025mintcot"]
+  },
+  {
+    "id": "proof",
+    "title": "Formal theorem proving",
+    "question": "Did the machine prove the theorem we meant to ask?",
+    "body": "Early neural provers predicted the next step in a proof. Newer systems retrieve useful theorems, split a proof into smaller goals and use feedback from proof assistants such as Lean to repair mistakes. Some also translate the original question into the formal statement that Lean checks.",
+    "example": "With up to 1,024 attempts per problem, DeepSeek-Prover-V2 initially received credit for solving 49 of 658 PutnamBench problems. Two of those proofs passed Lean’s checks but addressed incorrectly translated statements. The corrected tally was 47.",
+    "takeaway": "A proof checker verifies the formal statement. Someone still needs to compare that statement with the original question.",
+    "page": 24,
+    "references": ["demoura2021lean4", "yang2023leandojo", "wu2022autoformalization", "ren2025deepseekproverv2", "ospanov2026apollo"]
+  },
+  {
+    "id": "discovery",
+    "title": "Mathematical discovery",
+    "question": "How do we know a discovery is really new?",
+    "body": "In some open problems, the goal is to build the largest object that obeys a rule. FunSearch varied a single Python function and kept the most successful versions. AlphaEvolve extended that idea to entire programs. Mathematicians can inspect the resulting constructions and compare them with earlier work.",
+    "example": "FunSearch found a cap set of 512 eight-dimensional vectors with entries drawn from 0, 1 and 2. No three distinct vectors sum to zero modulo 3. The previous record for such a set in eight dimensions was 496.",
+    "takeaway": "Checking the construction proves that 512 is possible. Whether a larger set exists is a separate question.",
+    "page": 26,
+    "references": ["romera2024funsearch", "novikov2025alphaevolve", "georgiev2025math", "alexeev2025erdos"]
+  }
+]

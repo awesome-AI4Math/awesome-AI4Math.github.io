@@ -1,0 +1,100 @@
+/* The paper map: a canvas of co-cited works, a detail pane and the index. */
+.map-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:10px 36px; flex-wrap:wrap; padding:86px 2px 14px }
+.map-intro h1 { font:400 clamp(30px,3.4vw,44px)/1.08 var(--display); letter-spacing:-.01em; color:var(--ink) }
+.map-intro h1 em { font-style:italic; background:linear-gradient(100deg,#1d9fe0,#5a5ff0 46%,#b14fe0 94%); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 .06em .1em; margin:0 -.06em -.1em }
+[data-theme=dark] .map-intro h1 em { background-image:linear-gradient(100deg,#74d2fa,#a7a8f0 48%,#ec8dff) }
+.map-intro p { flex:0 1 560px; font-size:15.5px; line-height:1.5; color:var(--quiet); text-wrap:pretty }
+.atlas { display:flex; flex-direction:column; padding:12px 14px 10px }
+#map.full { position:fixed; z-index:25; inset:8px; border-radius:20px; background:var(--glass-solid) }
+body:has(#map.full) { overflow:hidden }
+.toolbar,.controls,.map-foot,#families,.year-label,.index-top { display:flex; align-items:center }
+.toolbar { flex-wrap:wrap; gap:10px 16px; margin-bottom:10px }
+.toolbar .search-field { flex:1 1 260px; max-width:440px }
+.year-label { gap:9px; font:600 13px/1 var(--sans); color:var(--quiet); white-space:nowrap }
+.year-label output { min-width:34px; font:400 16px/1 var(--display); color:var(--accent) }
+.year-label input { width:clamp(110px,14vw,220px) }
+.controls { gap:2px; margin-left:auto; padding:3px; border-radius:999px; background:var(--wash); border:1px solid var(--glass-line) }
+.controls .circle { width:32px; height:32px }
+.controls .circle:is(:hover,[aria-pressed=true]) { background:var(--glass-solid); box-shadow:0 1px 4px #07194522 }
+#families { flex-wrap:wrap; gap:2px 6px; margin:0 0 10px -4px }
+#families button { display:flex; align-items:center; gap:6px; padding:4px 7px; border-radius:999px; font:600 12.5px/1.2 var(--sans); color:var(--body); transition:background .18s,opacity .18s }
+#families button:hover { background:var(--wash-2) }
+#families button[aria-pressed=false] { opacity:.45; text-decoration:line-through }
+#families b { font:400 13px/1 var(--display); color:var(--quiet) }
+.legend-shape { width:14px; height:14px; flex:none; overflow:visible; color:var(--ink) }
+.stage {
+  position:relative; flex:1 1 auto; min-height:0; overflow:hidden; border-radius:16px; border:1px solid var(--glass-line);
+  background:radial-gradient(circle,color-mix(in srgb,var(--quiet) 16%,transparent) .8px,transparent .95px) center / 22px 22px,var(--glass-solid);
+}
+#network { display:block; width:100%; height:clamp(500px,min(62vh,48vw),700px); cursor:grab; touch-action:none }
+#network:focus-visible { outline-offset:-3px; border-radius:16px }
+.full #network { position:absolute; inset:0; height:100% }
+.map-foot { justify-content:space-between; flex-wrap:wrap; gap:8px 14px; padding-top:9px; font:600 12.5px/1.3 var(--sans); color:var(--quiet) }
+.counter { font:600 13px/1 var(--sans); color:var(--ink); font-variant-numeric:tabular-nums }
+#no-matches { position:absolute; top:42%; left:10%; right:10%; text-align:center; color:var(--quiet) }
+#inspect,#hover { position:absolute; border-radius:16px; border:1px solid var(--glass-line); background:var(--glass-solid); box-shadow:0 18px 44px -14px #0a0a3a4d,inset 0 1px 0 var(--glass-rim) }
+#hover { z-index:1; width:min(270px,95%); padding:10px 13px; pointer-events:none; font-size:13.5px; line-height:1.45 }
+#hover strong { display:block; margin-bottom:3px; font:700 14.5px/1.3 var(--serif); color:var(--ink) }
+#inspect { inset:10px 10px 10px auto; width:370px; padding:14px 16px 16px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; font-size:14.5px }
+#inspect .inspect-top { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#inspect .eyebrow { margin:0; font-size:15px }
+#inspect .circle { width:30px; height:30px; background:var(--wash) }
+#inspect h3 { margin:8px 0 6px; font-size:19px; line-height:1.25; text-wrap:pretty }
+#inspect .meta { font-size:13.5px; line-height:1.45; color:var(--quiet); overflow-wrap:anywhere }
+#inspect p { margin-top:8px; line-height:1.5 }
+#inspect h4 { margin:14px 0 4px; font:400 15px/1.2 var(--serif); font-variant:small-caps; letter-spacing:.05em; color:var(--accent) }
+#inspect .place { margin:4px 0 8px; padding:8px 12px; border-left:3px solid var(--family); border-radius:0 10px 10px 0; background:color-mix(in srgb,var(--family) 9%,transparent) }
+#inspect .place p { margin-top:4px; font-size:14px }
+#inspect .pages,#inspect .related,#inspect .source-links { display:flex; flex-wrap:wrap; gap:6px 10px }
+#inspect .source-links { margin-top:10px; gap:5px }
+#inspect .related .pill { height:27px; font-size:12.5px; padding:0 10px }
+#inspect details { margin-top:14px }
+#inspect summary { display:flex; align-items:center; gap:8px; padding:6px 0; cursor:pointer; list-style:none; font:600 13.5px/1 var(--sans); color:var(--link) }
+#inspect summary::-webkit-details-marker { display:none }
+#inspect .bib { margin-top:8px; font-size:12px; white-space:pre-wrap; overflow-wrap:anywhere }
+#index { margin-top:44px }
+.index-top { justify-content:space-between; margin-bottom:6px }
+#groups details { border-top:1px solid var(--rule) }
+#groups details:last-child { border-bottom:1px solid var(--rule) }
+#groups summary { display:flex; align-items:center; gap:10px; padding:11px 8px; cursor:pointer; list-style:none; font:700 17px/1.2 var(--serif); color:var(--ink); border-radius:10px }
+#groups summary:hover { background:var(--wash) }
+#groups summary span { font:400 15px/1 var(--display); color:var(--quiet) }
+#groups summary .icon { margin-left:auto; color:var(--quiet); transition:transform .2s }
+#groups details[open] summary .icon { transform:rotate(180deg) }
+#groups summary::-webkit-details-marker { display:none }
+#groups .item { display:grid; grid-template-columns:46px minmax(0,1fr) auto; gap:10px; align-items:baseline; padding:7px 8px; border-top:1px solid var(--rule) }
+#groups .item > span { font:400 15px/1 var(--display); color:var(--quiet) }
+#groups .item button { text-align:left; font:700 15px/1.35 var(--serif); color:var(--ink) }
+#groups .item button:hover { color:var(--accent) }
+#groups .item small { display:block; margin-top:1px; font:400 13.5px/1.4 var(--serif); color:var(--quiet) }
+#cite { margin-top:44px }
+#cite .eyebrow .bibtex-logo { color:var(--accent) }
+@media (max-width:900px) {
+  .map-foot .hint { display:none }
+  #families { gap:1px 2px }
+}
+@media (max-width:760px) {
+  .map-intro { padding-top:78px }
+  .toolbar .search-field { flex-basis:100%; max-width:none }
+  .controls { margin-left:0 }
+  .year-label input { width:26vw }
+  #inspect { inset:auto 6px 6px; width:auto; max-height:56%; padding:12px }
+  #inspect h3 { font-size:18px }
+  #families button { font-size:11.5px; padding:4px 5px }
+  #network { height:540px }
+  #groups .item { grid-template-columns:40px minmax(0,1fr); gap:6px; padding-inline:2px }
+  #groups .item .button { grid-column:2; justify-self:start }
+  #map.full { inset:0; border-radius:0 }
+}
+@media (max-width:525px) {
+  .toolbar { gap:8px 6px }
+  .year-label { gap:5px; font-size:12px }
+  .year-label input { width:20vw }
+  .controls .circle { width:30px; height:30px }
+  .stage { border-radius:12px }
+}
+@media (max-height:490px) {
+  .full #families { max-height:52px; overflow-y:auto }
+  .full .map-foot { display:none }
+  .full #inspect { max-height:92% }
+}

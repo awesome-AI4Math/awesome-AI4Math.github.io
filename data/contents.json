@@ -1,0 +1,570 @@
+[
+  {
+    "number": "1",
+    "title": "Introduction",
+    "children": [
+      {
+        "number": "1.1",
+        "title": "Why Mathematical Reasoning?",
+        "page": 2
+      },
+      {
+        "number": "1.2",
+        "title": "Canonical Tasks and Running Examples",
+        "page": 2
+      },
+      {
+        "number": "1.3",
+        "title": "Challenges",
+        "page": 2
+      },
+      {
+        "number": "1.4",
+        "title": "Scope and Contributions",
+        "page": 3
+      },
+      {
+        "number": "1.5",
+        "title": "Survey Methodology",
+        "page": 4,
+        "children": [
+          {
+            "number": "1.5.1",
+            "title": "Central Question and Research Questions",
+            "page": 4
+          },
+          {
+            "number": "1.5.2",
+            "title": "Search, Screening, and Coding",
+            "page": 5
+          }
+        ]
+      }
+    ],
+    "page": 1,
+    "figures": [
+      {
+        "number": 1,
+        "title": "A Geometry3K problem",
+        "description": "The diagram and the written question each supply facts about the same triangle. A solver has to combine both sets of facts.",
+        "page": 2
+      },
+      {
+        "number": 2,
+        "title": "Euclid’s theorem in Lean",
+        "description": "A model translates the claim that there are infinitely many primes into Lean. A proof checker checks the formal statement, while a reader checks the translation.",
+        "page": 3
+      },
+      {
+        "number": 3,
+        "title": "From 1,847 records to 238",
+        "description": "The survey tracks which records pass each screening step and groups the included works by their main contribution.",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "number": "2",
+    "title": "Problem Formulation",
+    "children": [
+      {
+        "number": "2.1",
+        "title": "Outputs, Supervision, and Grading",
+        "page": 7
+      }
+    ],
+    "page": 6,
+    "figures": [
+      {
+        "number": 4,
+        "title": "What six different checkers can verify",
+        "description": "The same examples pass through answer matching, code execution, voting, process scoring, symbolic deduction and proof checking.",
+        "page": 8
+      },
+      {
+        "number": 5,
+        "title": "A taxonomy of mathematical reasoning",
+        "description": "Each branch runs from a problem setting through families of methods to specific systems, from word problems to mathematical discovery.",
+        "page": 9
+      },
+      {
+        "number": 6,
+        "title": "Six decades of mathematical reasoning",
+        "description": "Seven lanes trace the first releases of systems and benchmarks. Dashed arrows join systems that share a method.",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "number": "3",
+    "title": "Math Word Problem Solving",
+    "children": [
+      {
+        "number": "3.1",
+        "title": "Hand-Authored Semantics: Rules, Frames, and Logical Forms",
+        "page": 7
+      },
+      {
+        "number": "3.2",
+        "title": "Learned Selection: Templates, Retrieval, and Statistical Scoring",
+        "page": 7
+      },
+      {
+        "number": "3.3",
+        "title": "Compositional Search over Expression Trees",
+        "page": 10
+      },
+      {
+        "number": "3.4",
+        "title": "Learned Representations: Neural Encoders and Decoders",
+        "page": 11
+      },
+      {
+        "number": "3.5",
+        "title": "From One Answer to Ranked Candidates",
+        "page": 12
+      },
+      {
+        "number": "3.6",
+        "title": "What the Classical Era Explains",
+        "page": 12
+      }
+    ],
+    "page": 7,
+    "figures": [
+      {
+        "number": 7,
+        "title": "Two trees for the library problem",
+        "description": "Both trees have valid arithmetic. The second multiplies rooms by books per box, and the units reveal the mistake.",
+        "page": 11
+      },
+      {
+        "number": 8,
+        "title": "Seq2Tree and Graph2Tree",
+        "description": "Graph2Tree adds links between quantities and their descriptions, plus an arrow from the larger number to the smaller one.",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "number": "4",
+    "title": "Language Models for Mathematical Reasoning",
+    "children": [
+      {
+        "number": "4.1",
+        "title": "Comprehension, Generation, and Verification",
+        "page": 13
+      },
+      {
+        "number": "4.2",
+        "title": "Inference-Time Interventions",
+        "page": 14,
+        "children": [
+          {
+            "number": "4.2.1",
+            "title": "Formulating a Candidate",
+            "page": 14
+          },
+          {
+            "number": "4.2.2",
+            "title": "Coordinating Multiple Proposals",
+            "page": 15
+          },
+          {
+            "number": "4.2.3",
+            "title": "Searching and Selecting Candidates",
+            "page": 15
+          }
+        ]
+      },
+      {
+        "number": "4.3",
+        "title": "Training-Time Interventions",
+        "page": 17,
+        "children": [
+          {
+            "number": "4.3.1",
+            "title": "Learning from Mathematical Text and Demonstrations",
+            "page": 18
+          },
+          {
+            "number": "4.3.2",
+            "title": "Learning to Score Answers and Steps",
+            "page": 18
+          },
+          {
+            "number": "4.3.3",
+            "title": "Optimizing the Generator with Feedback",
+            "page": 19
+          }
+        ]
+      },
+      {
+        "number": "4.4",
+        "title": "What the Acceptance Criterion Establishes",
+        "page": 19
+      }
+    ],
+    "page": 13,
+    "figures": [
+      {
+        "number": 9,
+        "title": "Comprehension, generation and verification",
+        "description": "A solver interprets the problem, proposes a solution and checks it. Errors and counterexamples can send it back to reconsider the givens.",
+        "page": 14
+      },
+      {
+        "number": 10,
+        "title": "Four ways to coordinate agents",
+        "description": "Agents can debate, pass work from one role to the next, combine proposals in layers or route questions to selected peers.",
+        "page": 16
+      },
+      {
+        "number": 11,
+        "title": "From direct answers to graphs of thoughts",
+        "description": "A single chain of reasoning can branch into competing paths, put answers to a vote or merge useful intermediate results.",
+        "page": 17
+      },
+      {
+        "number": 12,
+        "title": "Reinforcement learning for reasoning",
+        "description": "The upper track follows online methods from PPO to DAPO. A separate branch shows how training can use previously collected preferences.",
+        "page": 20
+      }
+    ]
+  },
+  {
+    "number": "5",
+    "title": "Geometry and Multimodal Mathematical Reasoning",
+    "children": [
+      {
+        "number": "5.1",
+        "title": "Geometry from Supplied Formal Premises",
+        "page": 21
+      },
+      {
+        "number": "5.2",
+        "title": "Geometry from Text and Diagram Relations",
+        "page": 21
+      },
+      {
+        "number": "5.3",
+        "title": "Reasoning over Visual Features in Geometry and Beyond",
+        "page": 22
+      }
+    ],
+    "page": 20
+  },
+  {
+    "number": "6",
+    "title": "Formal Mathematical Reasoning",
+    "children": [
+      {
+        "number": "6.1",
+        "title": "From Computer-Assisted to Machine-Assisted Proof",
+        "page": 23
+      },
+      {
+        "number": "6.2",
+        "title": "Tactic Prediction and Neural Theorem Proving",
+        "page": 23
+      },
+      {
+        "number": "6.3",
+        "title": "Autoformalization",
+        "page": 24
+      },
+      {
+        "number": "6.4",
+        "title": "Large-Scale LLM-Based Provers",
+        "page": 24
+      },
+      {
+        "number": "6.5",
+        "title": "AlphaProof and IMO 2024",
+        "page": 25
+      },
+      {
+        "number": "6.6",
+        "title": "Ecosystem, Libraries, and Human Workflow",
+        "page": 25
+      }
+    ],
+    "page": 23
+  },
+  {
+    "number": "7",
+    "title": "Mathematical Discovery and Open Problems",
+    "children": [
+      {
+        "number": "7.1",
+        "title": "Program Search: FunSearch and AlphaEvolve",
+        "page": 26
+      },
+      {
+        "number": "7.2",
+        "title": "Erdős Problems: Correctness, Priority, and Attribution",
+        "page": 27
+      },
+      {
+        "number": "7.3",
+        "title": "Discovery as a Workflow",
+        "page": 27
+      }
+    ],
+    "page": 25,
+    "figures": [
+      {
+        "number": 13,
+        "title": "Verifying a mathematical discovery",
+        "description": "The resolution of Erdős problem #728 illustrates how a proposal becomes a formal proof and how researchers check its novelty.",
+        "page": 28
+      }
+    ]
+  },
+  {
+    "number": "8",
+    "title": "Dataset Repository and Performance Analysis",
+    "children": [
+      {
+        "number": "8.1",
+        "title": "Training, Benchmark, and Augmentation Corpora",
+        "page": 28
+      },
+      {
+        "number": "8.2",
+        "title": "Math Word Problem Datasets",
+        "page": 28
+      },
+      {
+        "number": "8.3",
+        "title": "Multilingual and Non-English Math Benchmarks",
+        "page": 29
+      },
+      {
+        "number": "8.4",
+        "title": "Competition-level and Olympiad Benchmarks",
+        "page": 31
+      },
+      {
+        "number": "8.5",
+        "title": "General-Purpose Expert and Live Benchmarks",
+        "page": 32
+      },
+      {
+        "number": "8.6",
+        "title": "Geometry and Visual-Math Datasets",
+        "page": 33
+      },
+      {
+        "number": "8.7",
+        "title": "Tabular Mathematical Reasoning",
+        "page": 33
+      },
+      {
+        "number": "8.8",
+        "title": "Formal-Proof and Autoformalization Datasets",
+        "page": 33
+      },
+      {
+        "number": "8.9",
+        "title": "Probing and Functional Benchmarks",
+        "page": 33
+      },
+      {
+        "number": "8.10",
+        "title": "Performance Across Eras",
+        "page": 33
+      }
+    ],
+    "page": 28,
+    "figures": [
+      {
+        "number": 14,
+        "title": "Comparing results across protocols",
+        "description": "The panels distinguish final answers from formal proofs and show how the same model’s score changes with the evaluation protocol.",
+        "page": 34
+      }
+    ]
+  },
+  {
+    "number": "9",
+    "title": "Cross-Cutting Methodological Synthesis",
+    "children": [
+      {
+        "number": "9.1",
+        "title": "From Representation Engineering to Verifier Engineering",
+        "page": 34
+      },
+      {
+        "number": "9.2",
+        "title": "The Supervision Ladder",
+        "page": 34
+      },
+      {
+        "number": "9.3",
+        "title": "Design Principles for Future Benchmarks",
+        "page": 35
+      },
+      {
+        "number": "9.4",
+        "title": "Cross-Era Patterns",
+        "page": 37
+      },
+      {
+        "number": "9.5",
+        "title": "The Convergence Hypothesis",
+        "page": 37
+      },
+      {
+        "number": "9.6",
+        "title": "Answers to the Research Questions",
+        "page": 37
+      }
+    ],
+    "page": 34
+  },
+  {
+    "number": "10",
+    "title": "Failure Modes, Critiques, and Open Questions",
+    "children": [
+      {
+        "number": "10.1",
+        "title": "Robustness and Spurious Correlations",
+        "page": 38
+      },
+      {
+        "number": "10.2",
+        "title": "Metric Mismatch and Path Optimality",
+        "page": 38
+      },
+      {
+        "number": "10.3",
+        "title": "Benchmark Contamination and the Race to Saturation",
+        "page": 39,
+        "children": [
+          {
+            "number": "10.3.1",
+            "title": "Recommendations for Survey-Level Reporting",
+            "page": 39
+          }
+        ]
+      },
+      {
+        "number": "10.4",
+        "title": "Reward Hacking in RLVR Training",
+        "page": 39
+      },
+      {
+        "number": "10.5",
+        "title": "Multimodal-Specific Failure Modes",
+        "page": 40
+      },
+      {
+        "number": "10.6",
+        "title": "Hallucination in Mathematical Derivations and Proofs",
+        "page": 40
+      },
+      {
+        "number": "10.7",
+        "title": "Language Transfer and Localization",
+        "page": 40
+      },
+      {
+        "number": "10.8",
+        "title": "The “Genuine Reasoning” Question",
+        "page": 40
+      },
+      {
+        "number": "10.9",
+        "title": "Formal vs. Informal and the Cost of Verification",
+        "page": 41
+      },
+      {
+        "number": "10.10",
+        "title": "Multi-Agent Coordination and Correlated Errors",
+        "page": 41
+      },
+      {
+        "number": "10.11",
+        "title": "Energy, Carbon, and Access",
+        "page": 41
+      },
+      {
+        "number": "10.12",
+        "title": "Auditing Novelty",
+        "page": 41
+      }
+    ],
+    "page": 38
+  },
+  {
+    "number": "11",
+    "title": "Future Directions",
+    "children": [
+      {
+        "number": "11.1",
+        "title": "Verified-Discovery Workflows",
+        "page": 41
+      },
+      {
+        "number": "11.2",
+        "title": "Research Assistance Beyond Competitions",
+        "page": 42
+      },
+      {
+        "number": "11.3",
+        "title": "Reasoning Efficiency and Open Models",
+        "page": 42
+      },
+      {
+        "number": "11.4",
+        "title": "Multi-Agent Orchestration",
+        "page": 42
+      },
+      {
+        "number": "11.5",
+        "title": "Multilingual and Localized Reasoning",
+        "page": 42
+      },
+      {
+        "number": "11.6",
+        "title": "Neuro-Symbolic Integration Beyond Geometry",
+        "page": 42
+      },
+      {
+        "number": "11.7",
+        "title": "The Verifiable-Reward Frontier",
+        "page": 42
+      },
+      {
+        "number": "11.8",
+        "title": "Reasoning Robustness and Uncertainty",
+        "page": 42
+      },
+      {
+        "number": "11.9",
+        "title": "Community Infrastructure for Formalization",
+        "page": 42
+      },
+      {
+        "number": "11.10",
+        "title": "Evaluation Protocols for Assisted Mathematics",
+        "page": 43
+      }
+    ],
+    "page": 41
+  },
+  {
+    "number": "12",
+    "title": "Limitations",
+    "children": [],
+    "page": 43
+  },
+  {
+    "number": "13",
+    "title": "Conclusion",
+    "children": [],
+    "page": 43
+  }
+]

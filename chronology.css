@@ -1,0 +1,106 @@
+/* Figure 6. The plot and the family labels on the left share --lane, which is
+   also the lane spacing of the SVG links (scaled from 62 units a lane). */
+#timeline-content { --lane:50px; position:relative }
+.ct-window {
+  display:grid; grid-template-columns:150px minmax(0,1fr); align-items:start;
+  font:600 12.5px/1.2 var(--sans); color:var(--ink);
+}
+.ct-key { display:grid; grid-template-rows:28px repeat(7,var(--lane)) 26px; align-items:center }
+[data-ct-filter] { display:flex; align-items:center; gap:8px; border-radius:10px; text-align:left; font:600 12.5px/1.2 var(--sans) }
+[data-ct-filter] i,.ct-date::before {
+  display:block; width:9px; height:9px; border-radius:50%; background:var(--ct-tone); flex:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ct-tone) 18%,transparent);
+}
+.ct-key button { min-height:36px; width:calc(100% - 8px); padding:4px 10px 4px 7px; color:var(--body) }
+.ct-key button:first-child { min-height:24px; padding-block:3px; color:var(--accent) }
+.ct-key button:first-child[aria-pressed=true] { color:var(--quiet) }
+.ct-key > span { padding-left:7px; font-weight:600; color:var(--quiet) }
+[data-ct-filter]:hover,[data-ct-filter]:not([data-ct-filter=""])[aria-pressed=true] { background:color-mix(in srgb,var(--ct-tone) 18%,transparent); color:var(--ink) }
+.ct-scroll { overflow-x:auto; overscroll-behavior-x:contain; scroll-padding-inline:60px; scrollbar-width:thin; scrollbar-color:var(--rule) transparent; border-radius:9px }
+.ct-plot { min-width:942px; padding-bottom:26px }
+.ct-eras { display:flex; height:28px; align-items:flex-start }
+.ct-eras span {
+  display:grid; place-items:center; height:23px; font:600 11.5px/1 var(--sans); letter-spacing:.01em; color:var(--ink);
+  background:color-mix(in srgb,var(--ct-tone) 28%,transparent); clip-path:inset(0 2px 0 0 round 7px);
+}
+.ct-grid { position:relative; isolation:isolate }
+.ct-year { position:absolute; inset-block:0; width:0; border-left:1px dashed var(--rule); pointer-events:none }
+.ct-year span { position:absolute; top:calc(100% + 7px); transform:translateX(-50%); font:400 13.5px/1 var(--display); color:var(--quiet) }
+.ct-lane { position:relative; height:var(--lane); transition:opacity .18s; --ct-track:color-mix(in srgb,var(--ct-tone) 78%,black) }
+.ct-lane[data-lane=sym] { --ct-track:color-mix(in srgb,var(--sym) 72%,black) }
+.ct-lane[data-lane=neu] { --ct-track:color-mix(in srgb,var(--neu) 52%,black) }
+.ct-lane[data-lane=llm] { --ct-track:color-mix(in srgb,var(--tool) 78%,black) }
+.ct-lane[data-lane=formal] { --ct-track:color-mix(in srgb,var(--formal) 72%,black) }
+.ct-lane[data-lane=geo] { --ct-track:color-mix(in srgb,var(--geo) 72%,black) }
+.ct-lane[data-lane=disc] { --ct-track:color-mix(in srgb,var(--disc) 72%,black) }
+[data-theme=dark] .ct-lane[data-lane] { --ct-track:var(--ct-tone) }
+.ct-lane::before { content:""; position:absolute; inset:1px 0; border-radius:8px; pointer-events:none; background:color-mix(in srgb,var(--ct-tone) 12%,transparent) }
+.ct-line { position:absolute; top:50%; height:2.5px; border-radius:3px; transform:translateY(-50%); background:var(--ct-track) }
+.ct-muted:not(:hover,:focus-within,:has([aria-expanded=true])) { opacity:.22 }
+.ct-filtered :is(.ct-joins,.ct-note) { opacity:.25 }
+.ct-point { position:absolute; top:50%; width:16px; height:20px; display:grid; place-items:center; border-radius:50%; transform:translate(-50%,-50%) }
+.ct-point span {
+  position:absolute; left:calc(50% + var(--ct-offset)); transform:translateX(-50%); padding:1px 4px;
+  white-space:nowrap; font:600 12px/14px var(--sans); border-radius:6px; transition:background .15s,box-shadow .15s;
+}
+.ct-up span { bottom:calc(50% + 7px) }
+.ct-down span { top:calc(50% + 7px) }
+.ct-point i { width:11px; height:11px; border-radius:50%; border:2.4px solid var(--ct-track); background:var(--glass-solid); transition:transform .16s,background .16s }
+.ct-tool i { border-color:color-mix(in srgb,var(--tool) 85%,black) }
+.ct-point:is(:hover,:focus-visible,[aria-expanded=true]) span { background:var(--glass-solid); box-shadow:0 0 0 1px var(--ct-tone),0 3px 8px -2px #463ca040 }
+.ct-point:is(:hover,:focus-visible,[aria-expanded=true]) :is(i,.ct-star) { transform:scale(1.25) }
+.ct-point:is(:hover,:focus-visible,[aria-expanded=true]) i { background:var(--ct-tone) }
+.ct-star { width:18px; height:18px; flex:none; overflow:visible; vertical-align:middle; fill:color-mix(in srgb,var(--formal) 80%,white); stroke:color-mix(in srgb,var(--formal) 55%,black); stroke-width:1.4; stroke-linejoin:round; transition:transform .16s }
+.ct-point .ct-star { position:absolute; width:20px; height:20px }
+.ct-joins { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--quiet) }
+.ct-imo { stroke:color-mix(in srgb,var(--formal) 60%,black) }
+[data-theme=dark] .ct-imo { stroke:var(--formal) }
+.ct-note { position:absolute; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap; font:600 10.5px/1 var(--sans); color:var(--quiet) }
+.ct-paging { display:flex; justify-content:space-between; gap:10px; margin-top:8px }
+.ct-paging .pill { height:28px; font-size:12.5px }
+.rail-caption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 18px; margin-top:4px; padding-top:9px; border-top:1px solid var(--rule); font:600 12.5px/1.3 var(--sans); color:var(--quiet) }
+.ct-keyline,.ct-actions,.ct-filters,.ct-keyline span,.ct-award { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px }
+.ct-keyline span,.ct-award { gap:6px }
+.ct-keyline i { position:relative; width:22px; border-top:1.5px dashed currentColor }
+.ct-keyline span:nth-child(2) i::after { content:""; position:absolute; top:-4px; right:0; width:5px; height:5px; border-top:1.5px solid; border-right:1.5px solid; transform:rotate(45deg) }
+.ct-keyline span:nth-child(3) i { border-top:2px dotted var(--formal) }
+.ct-pop {
+  position:absolute; z-index:6; width:min(350px,100%); max-height:calc(100dvh - 110px); overflow:auto; padding:13px 16px 14px;
+  border-radius:18px; border:1px solid var(--glass-line); background:var(--glass-solid);
+  box-shadow:0 18px 44px -12px #0a0a3a4d,inset 0 1px 0 var(--glass-rim); font-size:14px; line-height:1.5;
+  scrollbar-width:thin; overscroll-behavior:contain;
+}
+.ct-pop-head { display:flex; align-items:center; gap:10px; margin-bottom:6px }
+.ct-pop-head strong { font:700 17px/1.25 var(--serif); color:var(--ink) }
+.ct-pop-head span { font:400 14px/1 var(--display); color:var(--quiet) }
+.ct-pop-head button { width:28px; height:28px; margin-left:auto; background:var(--wash) }
+.ct-award { margin-bottom:6px; font:600 12.5px/1.3 var(--sans); color:var(--ink) }
+.ct-title { display:block; margin-top:9px; font-size:14px; line-height:1.4; color:var(--ink) }
+.ct-title:hover,.ct-name:hover { color:var(--accent) }
+.ct-title .icon { width:13px }
+.ct-actions { gap:6px 12px; margin-top:9px }
+.ct-pop .ct-actions { padding-top:9px; border-top:1px solid var(--rule) }
+.ct-actions .text-link { font-size:12.5px; gap:4px }
+.ct-filters { gap:3px 8px; margin:0 -6px 10px }
+.ct-filters button { padding:6px 8px }
+.ct-filters button[aria-pressed=true] { background:var(--wash-2); color:var(--accent) }
+.ct-item { display:grid; grid-template-columns:62px minmax(0,1fr); gap:12px; padding:11px 0; border-top:1px solid var(--rule); font-size:14.5px }
+.ct-date { display:flex; align-items:center; align-self:start; gap:8px; margin-top:2px; font:400 15px/1 var(--display); color:var(--quiet) }
+.ct-date::before { content:"" }
+.ct-name { font:700 16px/1.3 var(--serif); color:var(--ink); text-align:left }
+.dialog-body .ct-item p { margin:3px 0 6px; line-height:1.5 }
+@media (max-width:760px) {
+  #timeline-content { --lane:46px }
+  .ct-window { grid-template-columns:112px minmax(0,1fr) }
+  .ct-key button { padding:4px; gap:6px; font-size:11px }
+  .ct-key button i { width:7px; height:7px }
+  .ct-key > span { font-size:11px }
+  .ct-pop { padding:12px 14px }
+  .ct-item { grid-template-columns:50px minmax(0,1fr); gap:10px }
+}
+@media (max-width:450px) {
+  .ct-window { grid-template-columns:94px minmax(0,1fr) }
+  .ct-key button { display:block; width:100%; padding:4px 6px 4px 2px }
+  .ct-key button i { display:inline-block; margin:0 5px 1px 1px }
+  .ct-keyline { display:grid; grid-template-columns:1fr 1fr }
+}

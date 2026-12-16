@@ -1,0 +1,15 @@
+{
+  "name": "ai4math-survey",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host localhost --port 5173 --strictPort",
+    "test": "node tools/site.test.mjs && node tools/site.test.mjs map"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.4"
+  },
+  "type": "module"
+}

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI4Math · Artificial Intelligence for Mathematical Reasoning</title>
+  <meta name="description" content="An integrated survey of language models, neuro-symbolic systems, and verified discovery. Explore six decades of AI for mathematics through a timeline, a taxonomy, audited benchmark results and 305 searchable references.">
+  <meta name="theme-color" content="#f7f7fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e24" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Artificial Intelligence for Mathematical Reasoning">
+  <meta property="og:description" content="An integrated survey of language models, neuro-symbolic systems, and verified discovery.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://awesome-ai4math.github.io/">
+  <meta property="og:url" content="https://awesome-ai4math.github.io/">
+  <meta property="og:image" content="https://awesome-ai4math.github.io/assets/previews/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Artificial Intelligence for Mathematical Reasoning: An Integrated Survey of Language Models, Neuro-symbolic Systems, and Verified Discovery">
+  <meta name="citation_author" content="Raiyan, Syed Rifat">
+  <meta name="citation_author" content="Kabir, Mohsinul">
+  <meta name="citation_author" content="Mahmud, Hasan">
+  <meta name="citation_author" content="Hasan, Md Kamrul">
+  <meta name="citation_author" content="Ananiadou, Sophia">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2606.08728">
+  <meta name="citation_doi" content="10.48550/arXiv.2606.08728">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    let theme
+    try { theme = localStorage.getItem('ai4math-theme') } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  </script>
+  <link rel="preload" href="assets/fonts/lmroman17-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lmroman12-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/titillium-web-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lmmath.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/papers.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/timeline.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/contents.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="icons.js">
+  <link rel="modulepreload" href="chronology.js">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="chronology.css">
+  <link rel="stylesheet" href="taxonomy.css">
+  <link rel="stylesheet" href="outline.css">
+  <link rel="prefetch" href="map/">
+  <link rel="prefetch" href="map/map.css">
+  <link rel="prefetch" href="map/map.js">
+  <link rel="prefetch" href="data/map.json" as="fetch" crossorigin>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="mark-ink" x1="0" y1="8" x2="13" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#169fe0"/><stop offset=".5" stop-color="#6656ee"/><stop offset="1" stop-color="#cf47d6"/></linearGradient></defs></svg>
+  <a class="skip" href="#main">Skip to the survey</a>
+  <header class="mast">
+    <a class="brand" href="#overview" aria-label="AI4Math, back to the top">
+      <svg viewBox="-.75 -.75 14.5 9.5" aria-hidden="true">
+        <g class="tiles" stroke-width=".34" stroke-linejoin="round"><rect class="tile tile-gap" width="8" height="8" rx=".6" fill="var(--t8)"/><rect class="tile tile-gap" x="8" width="5" height="5" rx=".5" fill="var(--t5)"/><rect class="tile tile-gap" x="10" y="5" width="3" height="3" rx=".4" fill="var(--t3)"/><rect class="tile tile-gap" x="8" y="6" width="2" height="2" rx=".3" fill="var(--t2)"/><rect class="tile tile-gap" x="8" y="5" width="1" height="1" rx=".2" fill="var(--t1)"/><rect class="tile tile-gap" x="9" y="5" width="1" height="1" rx=".2" fill="var(--t0)"/></g>
+        <g class="spiral" fill="none" stroke="url(#mark-ink)" stroke-linecap="round"><path d="M0 8A8 8 0 0 1 8 0" stroke-width=".9" style="--len:12.6;--d:0s;--t:.36s"/><path d="M8 0A5 5 0 0 1 13 5" stroke-width=".8" style="--len:7.9;--d:.36s;--t:.23s"/><path d="M13 5A3 3 0 0 1 10 8" stroke-width=".7" style="--len:4.75;--d:.59s;--t:.14s"/><path d="M10 8A2 2 0 0 1 8 6" stroke-width=".6" style="--len:3.2;--d:.73s;--t:.09s"/><path d="M8 6A1 1 0 0 1 9 5A1 1 0 0 1 10 6" stroke-width=".5" style="--len:3.2;--d:.82s;--t:.09s"/></g>
+      </svg>
+      <span class="word">AI<b>4</b><i>Math</i></span>
+      <span class="brand-egg" aria-hidden="true">golden spiral <span class="tex">𝑟 = 𝜑<sup>2𝜃/𝜋</sup></span></span>
+    </a>
+    <nav aria-label="Sections" id="nav">
+      <span class="puck prism-rim" aria-hidden="true"></span>
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#taxonomy">Taxonomy</a>
+      <a href="#contents">Contents</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#papers">Papers</a>
+      <a href="map/">Map <i data-icon="external"></i></a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <div class="tools">
+      <button class="search-btn" id="search" aria-label="Search the site" title="Search the site (/)"><i data-icon="search"></i><span>Search</span><kbd>/</kbd></button>
+      <button class="theme-toggle" type="button" id="theme" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+        <span class="tt-sky" aria-hidden="true">
+          <span class="tt-night"></span>
+          <span class="tt-clouds"><i class="tt-cloud"></i><i class="tt-cloud"></i></span>
+          <i class="tt-star tt-spark" style="--x:8px;--y:6px;--s:7px;--d:.18s;--t:0s"></i>
+          <i class="tt-star tt-spark" style="--x:21px;--y:15px;--s:5px;--d:.26s;--t:.9s"></i>
+          <i class="tt-star tt-dot" style="--x:14px;--y:21px;--s:2.5px;--d:.32s;--t:1.6s"></i>
+          <i class="tt-star tt-dot" style="--x:27px;--y:7px;--s:2px;--d:.38s;--t:.4s"></i>
+          <i class="tt-star tt-dot" style="--x:6px;--y:20px;--s:1.5px;--d:.44s;--t:2.1s"></i>
+          <span class="tt-comet"></span>
+        </span>
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-orb">
+            <span class="tt-glow"></span><span class="tt-glow moon"></span>
+            <span class="tt-sun"></span>
+            <span class="tt-moon"><i></i><i></i><i></i></span>
+          </span>
+        </span>
+        <span class="tt-rim" aria-hidden="true"></span>
+      </button>
+      <button class="circle" id="menu" aria-label="Sections" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i><i data-icon="close"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="title">
+      <div class="atmosphere" aria-hidden="true">
+        <canvas></canvas>
+        <svg class="sketches" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMin slice" fill="none">
+          <g class="sketch left">
+            <path class="faint" d="M106 258A80 80 0 0 1 266 258" stroke-dasharray="3 5"/>
+            <path class="faint" d="M106 258A80 27.4 0 0 1 266 258" stroke-dasharray="2 5" opacity=".6"/>
+            <path d="M106 258A80 27.4 0 0 0 266 258" stroke-dasharray="3 5"/>
+            <path class="faint" d="M186 182.8 L188.7 184 L191.4 185.4 L194 187 L196.7 188.8 L199.3 190.8 L201.9 193 L204.4 195.3 L206.9 197.8 L209.3 200.5 L211.7 203.4 L214 206.4 L216.2 209.5 L218.4 212.8 L220.4 216.2 L222.4 219.7 L224.2 223.3 L226 227 L227.6 230.8 L229.1 234.6 L230.5 238.6 L231.8 242.5 L233 246.6 L234 250.6 L234.9 254.7 L235.7 258.8 L236.3 262.9 L236.8 266.9 L237.1 271 L237.4 275 L237.4 279" stroke-dasharray="2 4"/>
+            <path d="M186 258L186 145.2M183.1 152.2L186 145.2L188.9 152.2M186 258L307.8 273.2M301.2 269.4L307.8 273.2L300.5 275.2M186 258L121.7 318.4M128.8 315.8L121.7 318.4L124.8 311.5"/>
+            <path class="ray" d="M186 258L224.2 223.3M216 226.2L224.2 223.3L220.6 231.1"/>
+            <path class="faint" d="M224.2 223.3L224.2 273.6M186 258L224.2 273.6" stroke-dasharray="3 4"/>
+            <path d="M186 235.4 L186.8 235.8 L187.6 236.2 L188.4 236.7 L189.2 237.2 L190 237.8 L190.8 238.5 L191.5 239.2 L192.3 240 L193 240.8 L193.7 241.6 L194.4 242.5 L195.1 243.5 L195.7 244.4 L196.3 245.4 L196.9 246.5 L197.5 247.6"/><path d="M176.7 266.7 L178.4 266.9 L180.1 267.1 L181.9 267.2 L183.6 267.3 L185.4 267.3 L187.2 267.3 L189 267.2 L190.7 267.2 L192.5 267 L194.2 266.9 L195.9 266.7 L197.5 266.4 L199.1 266.2 L200.6 265.8 L202.1 265.5 L203.5 265.1"/>
+            <circle cx="224.2" cy="223.3" r="2.8"/><circle cx="186" cy="258" r="2"/>
+          </g>
+          <g class="sketch right">
+            <path d="M1182 232H1408M1401 229.1L1408 232L1401 234.9M1196 318V128M1193.1 135L1196 128L1198.9 135"/>
+            <path class="trace" d="M1199.2 312 L1199.4 310.1 L1199.6 308.1 L1199.8 306.1 L1200.1 304.1 L1200.3 302.1 L1200.6 300.1 L1200.9 298.2 L1201.1 296.2 L1201.5 294.2 L1201.8 292.2 L1202.1 290.2 L1202.5 288.3 L1202.9 286.3 L1203.3 284.3 L1203.7 282.3 L1204.2 280.3 L1204.7 278.4 L1205.2 276.4 L1205.8 274.4 L1206.4 272.4 L1207 270.4 L1207.6 268.4 L1208.3 266.5 L1209.1 264.5 L1209.9 262.5 L1210.7 260.5 L1211.6 258.5 L1212.5 256.6 L1213.5 254.6 L1214.6 252.6 L1215.7 250.6 L1216.8 248.6 L1218.1 246.7 L1219.4 244.7 L1220.8 242.7 L1222.3 240.7 L1223.9 238.7 L1225.6 236.7 L1227.3 234.8 L1229.2 232.8 L1231.2 230.8 L1233.3 228.8 L1235.6 226.8 L1237.9 224.9 L1240.5 222.9 L1243.1 220.9 L1246 218.9 L1249 216.9 L1252.1 215 L1255.5 213 L1259.1 211 L1262.9 209 L1266.9 207 L1271.1 205.1 L1275.6 203.1 L1280.4 201.1 L1285.5 199.1 L1290.8 197.1 L1296.5 195.1 L1302.6 193.2 L1308.9 191.2 L1315.7 189.2 L1322.9 187.2 L1330.5 185.2 L1338.6 183.3 L1347.1 181.3 L1356.2 179.3 L1365.8 177.3 L1376 175.3"/>
+            <path d="M1288.4 232V198H1196" stroke-dasharray="3 4"/>
+            <path class="faint" d="M1190.9 271.1L1287.8 174.2" stroke-dasharray="1.5 4"/>
+            <circle cx="1288.4" cy="198" r="2.8"/><circle cx="1230" cy="232" r="2"/>
+          </g>
+          <g class="equations">
+            <text x="182" y="137.2">𝑧</text><text x="313.8" y="279.2">𝑦</text><text x="107.7" y="330.4">𝑥</text>
+            <text x="216.4" y="253">𝑟</text><text x="192.6" y="227.3" font-size="16">𝜃</text><text x="187.6" y="286.8" font-size="16">𝜑</text>
+            <text x="231.2" y="217.3" font-size="15">(𝑟, 𝜃, 𝜑)</text>
+            <text x="1352.5" y="163.6">ln 𝑥</text><text x="1283.4" y="251">𝑒</text><text x="1182" y="203" font-size="15">1</text>
+            <text x="1412" y="248">𝑥</text><text x="1224" y="251" font-size="15">1</text>
+          </g>
+        </svg>
+        <svg class="floats" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMin slice" fill="none">
+          <g class="equations">
+            <text class="slow" x="36" y="104" font-size="19">𝐹<tspan dy="5" font-size="12">𝑛+1</tspan><tspan dy="-5"> = 𝐹</tspan><tspan dy="5" font-size="12">𝑛</tspan><tspan dy="-5"> + 𝐹</tspan><tspan dy="5" font-size="12">𝑛−1</tspan></text>
+            <text x="36" y="376" font-size="19">sin<tspan dy="-8" font-size="12">2</tspan><tspan dy="8"> 𝜃 + cos</tspan><tspan dy="-8" font-size="12">2</tspan><tspan dy="8"> 𝜃 = 1</tspan></text>
+            <text class="slow" x="1154" y="104" font-size="22">𝑒<tspan dy="-9" font-size="14">𝑖𝜋</tspan><tspan dy="9"> + 1 = 0</tspan></text>
+            <g>
+              <text x="1240" y="372" font-size="25">∑</text><text x="1247" y="348" font-size="14">∞</text><text x="1242" y="387" font-size="11">𝑛=1</text>
+              <text x="1276" y="356">1</text><path d="M1270 362h20"/><text x="1270" y="382">𝑛<tspan dy="-7" font-size="11">2</tspan></text><text x="1298" y="369">=</text>
+              <text x="1320" y="356">𝜋<tspan dy="-7" font-size="11">2</tspan></text><path d="M1316 362h26"/><text x="1324" y="382">6</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <a class="news-chip glass" href="#news"><span class="sparkle" aria-hidden="true">✨</span><b>Dec 2026</b> The revised preprint adds a screening codebook and an audit of reported results <i data-icon="arrow"></i></a>
+      <h1 id="title">Artificial Intelligence for<br><em data-gloss="Mathematical Reasoning">Mathematical Reasoning</em></h1>
+      <p class="subtitle">An Integrated Survey of Language Models, <span class="nowrap">Neuro-symbolic</span> Systems, and Verified Discovery</p>
+      <p class="authors">
+        <span><a href="https://starscream-11813.github.io/">Syed Rifat Raiyan</a><sup>1</sup></span>
+        <span><a href="https://orcid.org/0000-0001-5899-6355" title="Corresponding author">Mohsinul Kabir</a><sup>2,∗</sup></span>
+        <span><a href="https://orcid.org/0000-0003-4375-6943">Hasan Mahmud</a><sup>1</sup></span>
+        <span><a href="https://orcid.org/0000-0003-1295-7945">Md Kamrul Hasan</a><sup>1</sup></span>
+        <span><a href="https://orcid.org/0000-0002-4097-9191">Sophia Ananiadou</a><sup>2</sup></span>
+      </p>
+      <p class="emails" aria-label="Author emails">
+        <span>{<a href="mailto:rifatraiyan@iut-dhaka.edu" title="rifatraiyan@iut-dhaka.edu">rifatraiyan</a>, <a href="mailto:hasan@iut-dhaka.edu" title="hasan@iut-dhaka.edu">hasan</a>, <a href="mailto:hasank@iut-dhaka.edu" title="hasank@iut-dhaka.edu">hasank</a>}@iut-dhaka.edu</span>
+        <span>{<a href="mailto:mdmohsinul.kabir@manchester.ac.uk" title="mdmohsinul.kabir@manchester.ac.uk, corresponding author">mdmohsinul.kabir<sup>∗</sup></a>, <a href="mailto:sophia.ananiadou@manchester.ac.uk" title="sophia.ananiadou@manchester.ac.uk">sophia.ananiadou</a>}@manchester.ac.uk</span>
+        <button class="copy-mail" id="authors" title="Copy all five addresses"><i data-icon="copy"></i><span>Copy all</span></button>
+      </p>
+      <div class="affiliations">
+        <a href="https://www.iutoic-dhaka.edu/" title="1. Islamic University of Technology"><sup>1</sup><img class="iut-crest" src="assets/iut.png" alt="" width="34" height="50"><img class="iut-name" src="assets/iut-title.png" alt="Islamic University of Technology" width="156" height="33"></a>
+        <a href="https://www.manchester.ac.uk/" title="2. The University of Manchester"><sup>2</sup><img class="manchester" src="assets/manchester.png" alt="The University of Manchester" width="119" height="50"></a>
+      </div>
+      <div class="buttons">
+        <a class="button arxiv" href="https://arxiv.org/abs/2606.08728"><i data-icon="arxiv"></i>arXiv</a>
+        <a class="button pdf" href="assets/ai4math.pdf" target="_blank" rel="noopener" title="The 52-page v5 preprint preview"><i data-icon="paper"></i>PDF</a>
+        <a class="button code" href="https://github.com/Starscream-11813/awesome-AI4Math"><i data-icon="github"></i>Paper list</a>
+        <a class="button web" href="map/"><i data-icon="map"></i>Paper map</a>
+        <a class="button alphaxiv" href="https://www.alphaxiv.org/abs/2606.08728" title="Discuss on alphaXiv"><i data-icon="chat"></i>alphaXiv</a>
+        <a class="button doi" href="https://doi.org/10.48550/arXiv.2606.08728" title="DOI 10.48550/arXiv.2606.08728" aria-label="DOI"><svg class="doi-mark" viewBox="146 146 1756 1756" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 1755)" d="M527.074 849.965c-34.422 0-66.304-25.036-88.43-51.024-17.912-21.072-26.866-53.556-26.866-80.604 0-27.040 10.16-57.118 28.072-78.19 21.774-25.988 45.224-43.798 79.996-43.798 31.262 0 68.44 13.122 89.856 34.546 21.774 21.424 39.884 57.396 39.884 88.65 0 30.902-8.478 67.906-30.252 89.33-21.774 21.782-61.36 41.092-92.262 41.092zM1145.168 841.473c-35.818 0-64.972-14.088-87.45-42.248-18.256-22.602-27.392-48.354-27.392-77.254 0-29.272 9.136-55.208 27.392-77.81 22.476-28.16 51.632-42.248 87.45-42.248 31.964 0 58.998 11.506 81.122 34.48 22.134 23.348 33.192 51.858 33.192 85.578 0 33.346-11.242 61.498-33.718 84.472-22.118 23.34-48.992 35.028-80.596 35.028zM1024 1609.143c-484.746 0-877.714-392.968-877.714-877.714s392.968-877.714 877.714-877.714 877.714 392.968 877.714 877.714c0 484.746-392.968 877.714-877.714 877.714zM815.806 463.193h-162.574v66.18c-16.508-20.722-55.348-41.846-72.2-51.324-29.498-16.502-69.558-27.254-107.14-27.254-60.76 0-114.842 19.2-162.252 60.986-56.546 49.868-83.112 126.112-83.112 208.296 0 83.588 28.972 150.316 86.922 200.184 46.006 39.688 102.268 71.454 161.974 71.454 34.764 0 77.648-3.124 108.2-17.868 17.562-8.426 48.998-28.262 67.614-47.58v348.614h162.574v-811.688zM1372.218 538.011c-54.082-62.244-129.77-93.374-227.050-93.374-97.632 0-173.488 31.13-227.584 93.374-44.596 51.134-66.904 113.934-66.904 188.408 0 67.064 22.476 126.53 67.43 178.402 54.432 62.618 131.876 93.93 232.316 93.93 92.364 0 166.114-31.306 221.258-93.93 44.954-51.134 67.43-112.076 67.43-182.85 0.008-71.512-22.294-132.828-66.896-183.962zM1509.428 1243.077c18.966 18.966 41.97 28.446 69.010 28.446s50.044-9.48 69.010-28.446c18.966-18.614 28.446-41.442 28.446-68.484 0-27.392-9.48-50.57-28.446-69.536-18.614-18.614-41.618-27.918-69.010-27.918-27.048 0-50.052 9.48-69.010 28.446-18.614 18.966-27.918 41.97-27.918 69.010-0.008 27.040 9.304 49.868 27.918 68.484zM1664.834 463.601h-172.792v516.132h172.792v-516.132z"/></svg></a>
+        <a class="button bibtex" href="#cite" aria-label="BibTeX"><span class="bibtex-logo">B<span class="ib">ib</span>T<sub>e</sub>X</span></a>
+      </div>
+    </section>
+
+    <section class="directory wrap" aria-label="The survey at a glance">
+      <div class="glance glass">
+        <span class="eyebrow">At a glance</span>
+        <div class="stats">
+          <a href="#taxonomy" data-view="1"><b>238</b><span>records reviewed</span></a>
+          <a href="#papers"><b>305</b><span>works cited</span></a>
+          <a href="#timeline"><b>44</b><span>milestones</span></a>
+          <a href="#benchmarks"><b>62</b><span>audited results</span></a>
+          <a href="#settings"><b>4</b><span>research settings</span></a>
+          <a href="#contents"><b>14</b><span>figures</span></a>
+        </div>
+      </div>
+      <a class="resource" href="assets/ai4math.pdf" target="_blank" rel="noopener">
+        <span class="label">[Read the survey]</span>
+        <span class="cover" aria-hidden="true"><img src="assets/previews/paper-cover.webp" alt="" width="340" height="453" loading="lazy" decoding="async"></span>
+        <small>52 pages · v5 preview</small>
+      </a>
+      <a class="resource" href="map/">
+        <span class="label">[Explore the map]</span>
+        <span class="map-poster" aria-hidden="true"><video muted loop playsinline preload="none" width="800" height="500" poster="assets/previews/map-light.webp" data-light="assets/previews/map-tour-light.mp4" data-dark="assets/previews/map-tour-dark.mp4"></video></span>
+        <small>305 works · 401 co-citations</small>
+      </a>
+      <a class="resource" href="https://github.com/Starscream-11813/awesome-AI4Math">
+        <span class="label">[Paper collection]</span>
+        <span class="repo glass" aria-hidden="true">
+          <span class="repo-top"><i data-icon="github"></i><span>Starscream-11813 /</span></span>
+          <strong>awesome-AI4Math</strong>
+          <span class="repo-about">Every system, dataset and benchmark in the survey, on its four-axis taxonomy.</span>
+          <span class="repo-meta"><span><i class="dot"></i>Awesome list</span><span id="repo-stars"><i data-icon="star"></i><b>3</b></span><span id="repo-forks"><i data-icon="fork"></i><b>3</b></span></span>
+        </span>
+        <small>Supplements S1 and S2</small>
+      </a>
+    </section>
+
+    <div class="wrap sections">
+      <section id="timeline" class="glass timeline" aria-labelledby="timeline-title">
+        <header class="panel-head">
+          <div><span class="eyebrow">Figure 6</span><h2 id="timeline-title">Six decades of mathematical reasoning</h2></div>
+          <span class="range">1964 – 2026</span>
+          <button class="pill" id="expand"><i data-icon="list"></i>All 44 milestones</button>
+        </header>
+        <div id="timeline-content"></div>
+      </section>
+
+      <section id="abstract" class="block" aria-labelledby="abstract-title">
+        <div class="split">
+          <div class="abstract">
+            <span class="eyebrow"><b>1</b> Abstract</span>
+            <h2 id="abstract-title">When can we trust a correct answer?</h2>
+            <p class="lead">A word-problem solver can reach the right number through the wrong equation, and a proof assistant can certify a theorem that mistranslates the question. This survey organizes six decades of AI for mathematics around one question: how do systems fuse evidence from problem text, diagrams, formal libraries, sampled candidates, tools and verifiers into a result that can be trusted?</p>
+            <ol class="loop" aria-label="The comprehension, generation and verification loop">
+              <li style="--stage:var(--comprehension)"><span>C</span><p><b>Comprehension</b> What the system understands about the problem.</p></li>
+              <li style="--stage:var(--generation)"><span>G</span><p><b>Generation</b> The expression, program or proof it proposes.</p></li>
+              <li style="--stage:var(--verification)"><span>V</span><p><b>Verification</b> What its checker can actually certify.</p></li>
+            </ol>
+            <details class="full-abstract" id="full-abstract">
+              <summary><i data-icon="down"></i>Read the full abstract</summary>
+              <div class="prose">
+                <p>Mathematical reasoning has become a central frontier of artificial intelligence (AI), yet a correct answer is weak evidence that a problem was understood: a word-problem solver can reach the right number through the wrong equation, and a proof assistant can certify a theorem that mistranslates the question. This survey organizes six decades of AI for mathematics around one question: how do systems fuse evidence from problem text, diagrams, formal libraries, sampled candidates, tools, and verifiers into a result that can be trusted? We analyze every system through a comprehension-generation-verification framework and a supervision ladder of increasingly checkable artifacts, from expression trees and programs to kernel-checked proofs and evaluated constructions.</p>
+                <p>Across math word problems, geometry and visual mathematics, formal theorem proving and autoformalization, and mathematical discovery, we argue that each stronger checker certifies more of a derivation while moving the remaining uncertainty to the interfaces where a problem enters (grounding quantities, parsing diagrams, formalizing statements) and where a result is judged (selecting answers, establishing novelty and priority). Evidence within the settings supports this: annotated diagrams lift a geometry solver far more than annotated text, and kernel-accepted proofs were withdrawn for misformulated statements.</p>
+                <p>We classify language-model techniques by the stage at which they act and the function they serve, compare 238 records spanning the four settings and cross-cutting resources, and report results with their protocols, separating single-sample accuracy, consensus voting, reranking, and proof-search budgets. We close with failure modes and open problems for verified discovery.</p>
+              </div>
+            </details>
+          </div>
+
+          <article class="glass example" data-stage="0" aria-labelledby="example-title">
+            <header><span class="eyebrow">A worked example</span><h3 id="example-title">The library problem</h3>
+              <a class="text-link" href="assets/ai4math.pdf#page=11" target="_blank" rel="noopener">Section 3.3 <i data-icon="external"></i></a></header>
+            <p class="problem">A school library has <strong id="rooms-value">12</strong> reading rooms and 350 books. It receives <strong id="boxes-value">12</strong> boxes of 25 books and donates 80 books. How many books does it have now?</p>
+            <div class="quantity"><label for="rooms">Reading rooms</label><input id="rooms" type="range" min="1" max="20" value="12"><output for="rooms">12</output></div>
+            <div class="quantity"><label for="boxes">Boxes of books</label><input id="boxes" type="range" min="1" max="20" value="12"><output for="boxes">12</output></div>
+            <div class="formulas">
+              <div class="formula good"><span>Using boxes</span><div class="tex">350 + <b id="n-boxes">12</b> × 25 − 80 = <strong id="correct">570</strong></div></div>
+              <div class="formula bad"><span>Using rooms</span><div class="tex">350 + <b id="n-rooms">12</b> × 25 − 80 = <strong id="incorrect">570</strong></div></div>
+            </div>
+            <p id="verdict" aria-live="polite">Both equations give 570. Change the number of boxes or rooms to see which one tracks the books.</p>
+            <div class="framework">
+              <div class="stages" role="group" aria-label="Stages of mathematical reasoning">
+                <button data-step="0" aria-pressed="true"><span>C</span>Comprehension</button>
+                <button data-step="1" aria-pressed="false"><span>G</span>Generation</button>
+                <button data-step="2" aria-pressed="false"><span>V</span>Verification</button>
+              </div>
+              <p id="stage-note" aria-live="polite">The rate is 25 books per box. The number of reading rooms tells us nothing about how many books arrived.</p>
+              <div class="example-links">
+                <a href="assets/ai4math.pdf#page=14" class="text-link" target="_blank" rel="noopener">Figure 9 <i data-icon="external"></i></a>
+                <button class="text-link" id="reset-demo"><i data-icon="reset"></i>Reset</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="settings" id="settings">
+          <div class="section-bar">
+            <div><span class="eyebrow"><b>2</b> Four settings</span><h2>What does the checker miss?</h2></div>
+            <div class="tabs" id="topics" role="group" aria-label="Research setting"></div>
+          </div>
+          <div id="topic" class="glass" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="block" id="taxonomy"></section>
+      <section class="block" id="contents"></section>
+
+      <section class="block" id="benchmarks" aria-labelledby="benchmark-title">
+        <div class="section-bar">
+          <div><span class="eyebrow"><b>5</b> Benchmarks</span><h2 id="benchmark-title">How much does the protocol matter?</h2></div>
+          <p class="description">On AIME 2024, o1 scored 74.4% with one answer and 93% when a scorer chose among 1,000 samples.</p>
+        </div>
+        <div class="glass panel">
+          <div class="panel-tools">
+            <div id="panels" class="tabs" role="group" aria-label="Figure 14 panels">
+              <button data-panel="c" aria-pressed="true">Same model</button>
+              <button data-panel="a" aria-pressed="false">Final answers</button>
+              <button data-panel="b" aria-pressed="false">Formal proofs</button>
+            </div>
+            <select id="series" aria-label="Benchmark series"></select>
+            <span class="grow"></span>
+            <a class="text-link" href="assets/S2_figure_points.csv" download><i data-icon="download"></i>Data (CSV)</a>
+            <a class="text-link" href="https://github.com/Starscream-11813/awesome-AI4Math/tree/main/supplementary/S2_performance_audit">Performance audit <i data-icon="external"></i></a>
+          </div>
+          <div id="chart" aria-live="polite"></div>
+          <p class="subnote" id="chart-note"></p>
+        </div>
+      </section>
+
+      <section class="block" id="papers" aria-labelledby="papers-title">
+        <div class="section-bar">
+          <div><span class="eyebrow"><b>6</b> Paper library</span><h2 id="papers-title">Explore the references</h2></div>
+          <p class="description">All 305 works the survey cites, including background reading beyond the 238 records it reviews. <a class="link" href="map/">See them on the map</a>.</p>
+        </div>
+        <div class="glass panel" id="library">
+          <div class="paper-filters">
+            <label class="search-field"><i data-icon="search"></i>
+              <input type="search" id="query" aria-label="Search references" placeholder="Title, author, system or year"></label>
+            <select id="filter" aria-label="Filter by research topic"><option value="">All topics</option></select>
+            <select id="order" aria-label="Sort papers">
+              <option value="cited">Citation order</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option>
+            </select>
+          </div>
+          <div class="list-top"><span id="result-count" aria-live="polite"></span><button id="reset-filters" class="text-link" hidden><i data-icon="reset"></i>Reset filters</button></div>
+          <div id="paper-list"></div>
+          <div id="pagination" aria-label="Reference pages" role="group"></div>
+        </div>
+      </section>
+
+      <div class="pair">
+        <section class="block" id="news" aria-labelledby="news-title">
+          <span class="eyebrow"><b>7</b> News and updates</span>
+          <h2 id="news-title">Survey history</h2>
+          <ol class="history">
+            <li><time datetime="2026-12-16">Dec 16, 2026</time><span>The <a class="link" href="assets/ai4math.pdf" target="_blank" rel="noopener">revised preprint preview</a> adds a screening codebook and an audit of the reported results. <a class="link" href="https://github.com/Starscream-11813/awesome-AI4Math/tree/main/supplementary">View the supplements</a>.</span></li>
+            <li><time datetime="2026-07-26">Jul 26, 2026</time><span>Version 4 of the survey appeared on <a class="link" href="https://arxiv.org/abs/2606.08728v4">arXiv</a>.</span></li>
+            <li><time datetime="2026-06-07">Jun 7, 2026</time><span>The authors submitted the <a class="link" href="https://arxiv.org/abs/2606.08728v1">first preprint</a>.</span></li>
+          </ol>
+        </section>
+        <section class="block" id="cite" aria-labelledby="cite-title">
+          <span class="eyebrow"><b>8</b> <span class="bibtex-logo">B<span class="ib">ib</span>T<sub>e</sub>X</span></span>
+          <h2 id="cite-title">Cite the survey</h2>
+          <div class="citation" id="bibtex">
+            <div class="cite-bar">
+              <a class="text-link" href="https://arxiv.org/abs/2606.08728">arXiv:2606.08728 <i data-icon="external"></i></a>
+              <span class="grow"></span>
+              <a class="text-link" href="assets/ai4math.bib" download><i data-icon="download"></i>.bib</a>
+              <button class="copy-pill copy"><i data-icon="copy"></i>Copy</button>
+            </div>
+            <pre class="bib"><code>@article{raiyan2026ai4mathsurvey,
+  title   = {Artificial Intelligence for Mathematical Reasoning:
+             An Integrated Survey of Language Models, Neuro-symbolic
+             Systems, and Verified Discovery},
+  author  = {Raiyan, Syed Rifat and Kabir, Mohsinul and Mahmud, Hasan
+             and Hasan, Md Kamrul and Ananiadou, Sophia},
+  journal = {arXiv preprint arXiv:2606.08728},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2606.08728},
+  url     = {https://arxiv.org/abs/2606.08728}
+}</code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-bar">
+      <a class="brand" href="#overview"><svg viewBox="-.75 -.75 14.5 9.5" aria-hidden="true">
+        <g class="tiles" stroke-width=".34" stroke-linejoin="round"><rect class="tile tile-gap" width="8" height="8" rx=".6" fill="var(--t8)"/><rect class="tile tile-gap" x="8" width="5" height="5" rx=".5" fill="var(--t5)"/><rect class="tile tile-gap" x="10" y="5" width="3" height="3" rx=".4" fill="var(--t3)"/><rect class="tile tile-gap" x="8" y="6" width="2" height="2" rx=".3" fill="var(--t2)"/><rect class="tile tile-gap" x="8" y="5" width="1" height="1" rx=".2" fill="var(--t1)"/><rect class="tile tile-gap" x="9" y="5" width="1" height="1" rx=".2" fill="var(--t0)"/></g>
+        <g class="spiral" fill="none" stroke="url(#mark-ink)" stroke-linecap="round"><path d="M0 8A8 8 0 0 1 8 0" stroke-width=".9" style="--len:12.6;--d:0s;--t:.36s"/><path d="M8 0A5 5 0 0 1 13 5" stroke-width=".8" style="--len:7.9;--d:.36s;--t:.23s"/><path d="M13 5A3 3 0 0 1 10 8" stroke-width=".7" style="--len:4.75;--d:.59s;--t:.14s"/><path d="M10 8A2 2 0 0 1 8 6" stroke-width=".6" style="--len:3.2;--d:.73s;--t:.09s"/><path d="M8 6A1 1 0 0 1 9 5A1 1 0 0 1 10 6" stroke-width=".5" style="--len:3.2;--d:.82s;--t:.09s"/></g>
+      </svg><span class="word">AI<b>4</b><i>Math</i></span></a>
+      <nav aria-label="Footer">
+        <a href="#news">Preprint · v5 preview</a>
+        <a href="mailto:mdmohsinul.kabir@manchester.ac.uk">∗ Corresponding author</a>
+        <a href="https://github.com/Starscream-11813/awesome-AI4Math/tree/main/supplementary">Supplements</a>
+        <a href="map/">Paper map</a>
+      </nav>
+      <a class="circle" href="#overview" aria-label="Back to the top"><i data-icon="up"></i></a>
+    </div>
+    <div class="finale">
+      <p class="colophon">Figures, data and colours come from the survey's v5 preview, December 2026.</p>
+      <figure class="zeta" id="zeta">
+        <button class="zeta-play" type="button" title="Replay" aria-label="Replay the zeta curve">
+          <svg class="zeta-art" viewBox="0 0 470 210" role="img" aria-labelledby="zeta-title">
+            <title id="zeta-title">The critical strip of the Riemann zeta function with its first five nontrivial zeros on the line Re(s) = 1/2, and the curve traced by zeta(1/2 + it) for t from 0 to 34, which passes through 0 at each of those zeros.</title>
+            <defs>
+              <linearGradient id="zeta-ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#169fe0"/><stop offset=".55" stop-color="#6656ee"/><stop offset="1" stop-color="#cf47d6"/></linearGradient>
+              <linearGradient id="zeta-line" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#74d2fa"/><stop offset=".5" stop-color="#a7a8f0"/><stop offset="1" stop-color="#ec8dff"/></linearGradient>
+            </defs>
+            <g class="strip">
+              <rect x="64" y="12" width="30" height="174" rx="2"/>
+              <path class="axis" d="M4 186H116.5M64 194V8"/>
+              <path class="crit" d="M79 186V10"/>
+              <circle class="zero" cx="79" cy="118.2" r="3.2" style="--at:0.2038"/><circle class="zero" cx="79" cy="85.1" r="3.2" style="--at:0.4341"/><circle class="zero" cx="79" cy="65.9" r="3.2" style="--at:0.5609"/><circle class="zero" cx="79" cy="40" r="3.2" style="--at:0.8576"/><circle class="zero" cx="79" cy="27.9" r="3.2" style="--at:0.9313"/>
+              <circle class="trivial" cx="4" cy="186" r="2.6"/>
+              <path class="pole" d="M90.5 182.5l7 7m0-7-7 7"/>
+              <text x="-1" y="201">−2</text><text x="61" y="201">0</text><text x="91" y="201">1</text>
+              <text class="lab" x="86" y="16">ℜ(𝑠) = ½</text>
+            </g>
+            <g class="curve">
+              <path class="axis" d="M185.5 104H420.5M268 6.5V201.5"/>
+              <path class="z" pathLength="1000" d="M195 104 195.6 111.8 196.4 115.6 198.8 122.8 200.4 126.2 204.3 132.4 206.5 135.2 211.2 140 218.9 145.5 224.1 148.2 229.2 150 234 151.2 240.9 152 245 152.1 250.7 151.5 258.6 149.6 267 145.8 273.8 141.2 280.1 135.3 284.4 129.8 288.4 123 291.3 116.6 296.4 103.6 298.9 98.4 302 93.7 305.5 90 310.3 86.7 315.7 84.7 321.4 84.1 327.1 85 331 86.4 334.7 88.6 338 91.5 340.7 94.9 342.8 98.6 344.3 102.9 345.1 107.3 345.2 112 344.5 116.5 343.3 120.6 341.3 124.8 338.7 128.7 335.7 132.1 332.1 135.2 328 137.8 323.8 139.7 318.3 141.4 312.8 142.1 307.1 142.1 301.2 141.1 295.9 139.5 290.7 137.1 285.7 133.9 281.1 129.9 276.9 125.1 273.7 120.3 271.1 114.9 269.1 109.2 267.9 103 267.4 97.4 267.7 90.8 268.7 85 270.3 79.2 272.7 73.5 275.8 68 279.1 63.5 283.5 58.7 287.7 54.9 292.5 51.5 297.6 48.6 303.1 46.2 308.9 44.4 314.9 43.2 321.2 42.6 327.5 42.7 333.9 43.4 340.2 44.9 345.4 46.6 353.5 50.5 361 55.5 367.8 61.7 373.7 68.9 378.5 77 382 85.8 384.2 95.2 385 103.7 384.5 113.4 382.7 121.9 379.3 131.2 375.2 138.9 369.2 147 362.9 153.1 355.8 158.4 348 162.5 340.9 165.2 334.8 166.7 328.5 167.6 322.2 167.8 316 167.4 309.8 166.3 303.8 164.6 298 162.2 292.6 159.3 287.5 155.7 282.9 151.7 278.8 147.2 275.2 142.3 272.2 137.1 269.9 131.6 267.9 124.8 267.1 119 266.9 112 267.7 105.2 269.5 98.7 272.2 92.5 275.7 87 280 82 284.9 77.9 290.3 74.6 296 72.2 302 70.8 309.1 70.4 315 71.1 320.6 72.9 325.8 75.5 331.2 79.6 334.4 83.2 337 87.1 339 91.4 340.3 96 340.9 100.7 340.8 105.4 339.9 110.1 338.7 113.8 336.5 118.1 333.6 122.1 330.2 125.7 327 128.1 322.5 130.7 318.6 132.2 313.5 133.5 309.2 134 304.7 133.9 300.3 133.3 295.8 132.2 291.5 130.5 287.3 128.3 283.2 125.5 276.9 119.5 273.7 115.4 271 110.9 268.7 106 267.4 102.1 266.1 96.7 265.5 92.4 265.2 86.7 265.4 82.3 266.5 74.8 268.7 67.5 272 60.3 275.3 54.8 280.3 48.3 285 43.5 291.6 38.2 297.5 34.5 305.4 30.7 312.2 28.4 319.3 26.8 326.7 25.9 336 25.8 343.6 26.6 351.1 28.2 358.5 30.6 363.9 32.9 369.2 35.6 377.5 41 382.3 44.8 386.7 49 393.4 56.6 396.9 61.7 400.1 67 404.5 76.4 407.7 86.3 409.7 96.6 410.2 102.9 410.3 109.3 409.3 119.8 407 130.1 403.4 140.1 398.6 149.5 392.7 158.2 385.7 166.1 381 170.3 376.1 174.2 369.1 178.7 361.7 182.5 354.1 185.4 346.2 187.6 338.2 188.9 330.3 189.3 322.4 188.9 312.7 187.3 305.4 185.2 298.4 182.3 291.8 178.7 284.3 173.4 279 168.5 273.3 161.9 269.6 156.1 265.9 148.6 263.7 142.5 262.1 134.7 261.7 127.1 262.3 119.8 264 112.9 266.6 106.6 269.9 101 274.8 95.5 280.4 91.3 283.3 89.7 287.3 88.1 293.2 87 296.1 86.9 299.8 87.4 302.4 88.1 305.5 89.5 307.6 90.8 310 93 311.5 94.8 313 97.5 313.9 100.4 314.3 103.3 314 106.3 313.1 109.2 311.7 112 310.2 113.8 307.8 116.1 305.7 117.5 302.5 118.9 299.8 119.7 296 120.1 293 120.1 286.8 118.9 280.5 116.1 274.6 111.8 270.2 107.1 266.4 101.3 263.4 94.7 261.8 88.8 260.8 81 260.8 74.4 262.1 65.9 264.1 59.1 267.8 50.7 271.8 44.3 278 36.7 283.9 31.3 290.6 26.4 297.9 22.2 305.8 18.9 314.2 16.5"/>
+              <circle class="origin" cx="268" cy="104" r="4"/>
+              <circle class="hit" cx="268" cy="104" r="5" style="--at:0.2038"/><circle class="hit" cx="268" cy="104" r="5" style="--at:0.4341"/><circle class="hit" cx="268" cy="104" r="5" style="--at:0.5609"/><circle class="hit" cx="268" cy="104" r="5" style="--at:0.8576"/><circle class="hit" cx="268" cy="104" r="5" style="--at:0.9313"/>
+              <text class="lab" x="338" y="195.5">𝜁(½ + 𝑖𝑡), 0 ≤ 𝑡 ≤ 34</text>
+            </g>
+          </svg>
+        </button>
+        <figcaption>
+          <span class="tex">𝜁(𝑠) = ∑<sub>𝑛≥1</sub> 𝑛<sup>−𝑠</sup> = ∏<sub>𝑝</sub> (1 − 𝑝<sup>−𝑠</sup>)<sup>−1</sup></span>
+          <span class="boss">The final boss: does every nontrivial zero lie on the line <span class="tex">ℜ(𝑠) = ½</span>?</span>
+        </figcaption>
+      </figure>
+      <aside class="visitors" aria-label="Visitor map" data-token="Yu6W9lMtIfMjENXnRZZmsLcAcYOQi7fjTSIpjfBtPPM">
+        <a class="visitors-link glass" href="https://mapmyvisitors.com/web/1ca3d"><i data-icon="globe"></i><span><b>Visitor map</b><small>Where readers come from</small></span><i data-icon="external"></i></a>
+      </aside>
+    </div>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="dialog-head">
+      <h2 id="modal-title"></h2>
+      <button class="circle" id="close" aria-label="Close dialog"><i data-icon="close"></i></button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+  <div role="status" id="status"></div>
+</body>
+</html>
